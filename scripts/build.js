@@ -180,7 +180,7 @@ function home() {
 <section class="pro pro-bamako" aria-labelledby="bamako-titre">
   <div>
     <h2 id="bamako-titre">La formation en présentiel à Bamako</h2>
-    <p>12 séances pratiques avec un formateur, un vrai serveur et un groupe. Première promotion : <strong>du ${PROMO.debut} au ${PROMO.fin}</strong>, ${PROMO.horaire}. ${PROMO.prix}, ${PROMO.prixEtudiant} pour les étudiants. 15 places.</p>
+    <p>Les 10 modules ci-dessous, et plus encore, en 12 séances pratiques avec un formateur, un vrai serveur et un groupe. Première promotion : <strong>du ${PROMO.debut} au ${PROMO.fin}</strong>, ${PROMO.horaire}. ${PROMO.prix}, ${PROMO.prixEtudiant} pour les étudiants. 15 places.</p>
   </div>
   <a class="btn btn-gold" href="bamako.html">Voir le programme et se pré-inscrire</a>
 </section>

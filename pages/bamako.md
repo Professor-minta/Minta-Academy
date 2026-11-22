@@ -15,6 +15,8 @@ Les cours en ligne de Minta Academy restent **gratuits**. La formation à Bamako
 
 ## Le programme : 12 séances
 
+Les 12 séances reprennent l'essentiel des [10 modules du cours en ligne](./), avec un formateur à côté de toi, et ajoutent ce qu'on ne peut pas faire seul : payer en ligne, le VPN, WhatsApp Business et l'OSINT.
+
 1. **Gmail et sécurité** : un compte professionnel bien protégé.
 2. **Payer en ligne depuis le Mali** : la carte qu'acceptent les services en ligne.
 3. **Ton nom de domaine** sur Namecheap.

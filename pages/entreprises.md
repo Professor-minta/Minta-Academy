@@ -3,7 +3,7 @@ titre: Mande-IA chez vous, sans internet
 description: Minta Services installe Mande-IA dans les entreprises, écoles et administrations du Mali. Vos documents et vos discussions ne quittent jamais vos locaux.
 ---
 
-Votre propre assistant IA, installé dans vos locaux, qui répond en français et en bambara. Il fonctionne **sans connexion**, et **vos documents ne quittent jamais votre réseau**. C'est l'installation que Minta Academy enseigne dans les modules 8 et 9, faite pour vous par l'équipe de Minta Services.
+Votre propre assistant IA, installé dans vos locaux, qui répond en français et en bambara. Il fonctionne **sans connexion**, et **vos documents ne quittent jamais votre réseau**. C'est l'installation que Minta Academy enseigne dans les modules 8 et 9 du cours en ligne, faite pour vous par l'équipe de Minta Services.
 
 ## Ce que comprend le pack
 
