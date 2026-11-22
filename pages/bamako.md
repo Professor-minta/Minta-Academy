@@ -1,21 +1,21 @@
 ---
-titre: La formation Minta Academy à Bamako
-description: 12 séances en présentiel à Bamako, du 7 au 24 décembre 2026, pour mettre en ligne ton site, ton serveur et ton IA locale. 75 000 FCFA, 15 places.
+titre: La formation Minta Academy en direct, depuis Ségou
+description: 12 séances en direct sur Google Meet, depuis Ségou, du 7 au 24 décembre 2026, depuis chez toi partout au Mali, pour mettre en ligne ton site, ton serveur et ton IA locale. 75 000 FCFA, 15 places.
 ---
 
-Les cours en ligne de Minta Academy restent **gratuits**. La formation à Bamako ajoute ce qu'un écran ne donne pas : un formateur à côté de toi, un vrai serveur pour pratiquer et un groupe pour avancer ensemble.
+Les cours en ligne de Minta Academy restent **gratuits**. La formation en direct ajoute ce que les cours seuls ne donnent pas : un formateur qui te guide en partageant son écran, un vrai serveur pour pratiquer et un groupe pour avancer ensemble. Tu la suis de chez toi, où que tu sois au Mali.
 
 ## Les dates de la première promotion
 
 - **Début** : lundi 7 décembre 2026.
 - **Fin** : jeudi 24 décembre 2026, avec la présentation des projets.
 - **Horaire** : du lundi au jeudi, de 18 h à 20 h. Quatre séances par semaine, pendant trois semaines.
-- **Lieu** : Bamako. L'adresse de la salle est envoyée sur WhatsApp à chaque inscrit.
+- **Lieu** : en ligne, en direct sur Google Meet, depuis Ségou. Le lien de chaque séance est envoyé sur WhatsApp à chaque inscrit.
 - **Inscriptions** : jusqu'au vendredi 4 décembre 2026, ou dès que les 15 places sont prises.
 
 ## Le programme : 12 séances
 
-Les 12 séances reprennent l'essentiel des [10 modules du cours en ligne](./), avec un formateur à côté de toi, et ajoutent ce qu'on ne peut pas faire seul : payer en ligne, le VPN, WhatsApp Business et l'OSINT.
+Les 12 séances reprennent l'essentiel des [10 modules du cours en ligne](./), avec un formateur en direct, et ajoutent ce qu'on ne peut pas faire seul : payer en ligne, le VPN, WhatsApp Business et l'OSINT.
 
 1. **Gmail et sécurité** : un compte professionnel bien protégé.
 2. **Payer en ligne depuis le Mali** : la carte qu'acceptent les services en ligne.
@@ -37,13 +37,13 @@ Les 12 séances reprennent l'essentiel des [10 modules du cours en ligne](./), a
 | **Formation complète**, 12 séances sur 3 semaines | 75 000 FCFA | Domaine et serveur pendant la formation, attestation, suivi WhatsApp d'un mois |
 | **Étudiant**, 12 séances sur 3 semaines | 50 000 FCFA | La même chose, sur présentation de la carte d'étudiant |
 | **Atelier d'un sujet**, 1 journée | 15 000 FCFA | Pratique guidée, fichiers, groupe WhatsApp |
-| **En entreprise**, sur place | Dès 300 000 FCFA, sur devis | Jusqu'à 10 personnes |
+| **En entreprise**, en ligne ou sur place | Dès 300 000 FCFA, sur devis | Jusqu'à 10 personnes |
 
 ## Comment ça se passe
 
-1. **Tu te pré-inscris** avec le formulaire ci-dessous (adresse courte de cette page : mintaservices.com/academy/bamako). C'est gratuit et sans engagement.
-2. **Nous t'écrivons sur WhatsApp** pour répondre à tes questions et te donner l'adresse de la salle.
+1. **Tu te pré-inscris** avec le formulaire ci-dessous (adresse courte de cette page : mintaservices.com/academy/bamako, elle reste la même). C'est gratuit et sans engagement.
+2. **Nous t'écrivons sur WhatsApp** pour répondre à tes questions et t'envoyer le lien Google Meet.
 3. **Tu confirmes ta place** avant le 4 décembre en payant par Orange Money, Moov Money, Wave ou en espèces, avec un reçu.
-4. **Tu viens avec ton ordinateur portable** : chaque séance est pratique.
+4. **Tu te connectes avec un ordinateur** (portable ou de bureau) et une connexion internet : chaque séance est pratique. Prévois assez de forfait internet pour 2 heures de vidéo par séance.
 
 La première promotion compte **15 places**. Elles sont attribuées dans l'ordre des paiements.
