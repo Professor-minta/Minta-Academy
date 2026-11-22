@@ -10,7 +10,7 @@ const WHATSAPP = '22377295259';
 const EMAIL = 'professorminta@gmail.com';
 const GITHUB = 'https://github.com/Professor-minta/Minta-Academy';
 const VERSION = '7';
-// Première promotion à Bamako : change ces lignes, puis lance « npm run build ».
+// Première promotion en direct : change ces lignes, puis lance « npm run build ».
 const PROMO = {
   debut: 'lundi 7 décembre 2026',
   fin: 'jeudi 24 décembre 2026',
@@ -22,22 +22,7 @@ const PROMO = {
 const escape = (text) => String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const slugify = (text) => String(text).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // La vidéo courte de la promotion : remplace les deux fichiers de site/assets/videos/ pour la changer.
-const promoVideo = () => `
-<section class="promo-video" aria-labelledby="promo-video-titre">
-  <video controls playsinline muted preload="none" width="720" height="1280" poster="assets/videos/formation-bamako-decembre-2026.webp" aria-label="La formation Minta Academy à Bamako : dates, horaire, prix et lieu">
-    <source src="assets/videos/formation-bamako-decembre-2026.mp4" type="video/mp4">
-  </video>
-  <div>
-    <h2 id="promo-video-titre">La formation en 22 secondes</h2>
-    <p>Les dates, l'horaire, le prix et le lieu de la première promotion, en une courte vidéo à partager.</p>
-    <ul class="facts">
-      <li>Du 7 au 24 décembre 2026</li>
-      <li>Lundi au jeudi, 18 h à 20 h</li>
-      <li>${PROMO.prix}, étudiants ${PROMO.prixEtudiant}</li>
-      <li>Bamako</li>
-    </ul>
-  </div>
-</section>`;
+const promoVideo = () => '';
 const wa = (message) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
 
 function frontMatter(source) {
@@ -84,7 +69,7 @@ const modules = fs.readdirSync(path.join(ROOT, 'modules')).filter((f) => /^\d{2}
 const logo = (prefix = '') => `<img class="logo-mark" src="${prefix}assets/minta-academy-192.png" alt="" width="34" height="34">`;
 
 function page({ title, description, body, current, prefix = '' }) {
-  const nav = [['index.html', 'Cours', 'cours'], ['bamako.html', 'Bamako', 'bamako'], ['entreprises.html', 'Entreprises', 'entreprises']]
+  const nav = [['index.html', 'Cours', 'cours'], ['bamako.html', 'Formation en direct', 'bamako'], ['entreprises.html', 'Entreprises', 'entreprises']]
     .map(([href, label, key]) => `<a href="${prefix}${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return `<!doctype html>
 <html lang="fr">
@@ -102,7 +87,7 @@ function page({ title, description, body, current, prefix = '' }) {
 <meta property="og:image" content="${SITE_URL}assets/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo de Minta Academy : cours tech gratuits et formation à Bamako">
+<meta property="og:image:alt" content="Logo de Minta Academy : cours tech gratuits et formation en direct">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE_URL}assets/partage.jpg">
 <link rel="icon" href="${prefix}assets/minta-academy-192.png" type="image/png">
@@ -163,7 +148,7 @@ function home() {
     <p class="lead">Minta Academy est une formation <strong>gratuite et ouverte</strong>, en français, pensée pour le Mali. Dix modules pratiques, du nom de domaine jusqu'à une intelligence artificielle qui tourne sur ta machine, sans internet.</p>
     <div class="actions">
       <a class="btn btn-gold" href="${modules[0].slug}.html" data-resume>Commencer le module 1</a>
-      <a class="btn btn-line" href="bamako.html#inscription">M'inscrire à la formation à Bamako</a>
+      <a class="btn btn-line" href="bamako.html#inscription">M'inscrire à la formation en direct</a>
       <a class="btn btn-line" href="entreprises.html">Installer Mande-IA dans mon entreprise</a>
     </div>
     <p class="progress-line" hidden></p>
@@ -179,8 +164,8 @@ function home() {
 
 <section class="pro pro-bamako" aria-labelledby="bamako-titre">
   <div>
-    <h2 id="bamako-titre">La formation en présentiel à Bamako</h2>
-    <p>Les 10 modules ci-dessous, et plus encore, en 12 séances pratiques avec un formateur, un vrai serveur et un groupe. Première promotion : <strong>du ${PROMO.debut} au ${PROMO.fin}</strong>, ${PROMO.horaire}. ${PROMO.prix}, ${PROMO.prixEtudiant} pour les étudiants. 15 places.</p>
+    <h2 id="bamako-titre">La formation en direct, depuis Ségou</h2>
+    <p>Les 10 modules ci-dessous, et plus encore, en 12 séances en direct sur Google Meet, avec un formateur, un vrai serveur et un groupe. Tu suis de chez toi, partout au Mali. Première promotion : <strong>du ${PROMO.debut} au ${PROMO.fin}</strong>, ${PROMO.horaire}. ${PROMO.prix}, ${PROMO.prixEtudiant} pour les étudiants. 15 places.</p>
   </div>
   <a class="btn btn-gold" href="bamako.html">Voir le programme et se pré-inscrire</a>
 </section>
@@ -287,14 +272,15 @@ ${html}
 function bamako() {
   const { data, body } = frontMatter(fs.readFileSync(path.join(ROOT, 'pages', 'bamako.md'), 'utf8'));
   const html = markdown().render(body);
-  const question = 'Bonjour, j’ai une question sur la formation Minta Academy à Bamako.';
+  const question = 'Bonjour, j’ai une question sur la formation Minta Academy en direct.';
   const content = `
 <div class="ent">
   <header class="ent-head">
     <h1>${escape(data.titre)}</h1>
     <ul class="facts">
       <li>Début : ${PROMO.debut}</li>
-      <li>12 séances, le soir</li>
+      <li>12 séances en direct, le soir</li>
+      <li>En ligne, depuis Ségou</li>
       <li>15 places</li>
       <li>${PROMO.prix}, étudiants ${PROMO.prixEtudiant}</li>
     </ul>
@@ -324,7 +310,7 @@ ${html}
         <option>Une prochaine promotion, le soir</option>
         <option>Une prochaine promotion, le samedi</option>
       </select></label>
-      <label>As-tu un ordinateur portable ?<select name="pc">
+      <label>As-tu un ordinateur ?<select name="pc">
         <option>Oui</option>
         <option>Non</option>
       </select></label>
@@ -334,7 +320,7 @@ ${html}
     </form>
   </section>
 </div>`;
-  return page({ title: 'Formation Minta Academy à Bamako : début le 7 décembre 2026, 15 places', description: data.description, body: content, current: 'bamako' });
+  return page({ title: 'Formation Minta Academy en direct : début le 7 décembre 2026, 15 places', description: data.description, body: content, current: 'bamako' });
 }
 
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
@@ -345,6 +331,6 @@ fs.writeFileSync(path.join(OUT, 'entreprises.html'), entreprises());
 fs.writeFileSync(path.join(OUT, 'bamako.html'), bamako());
 // L'adresse courte mintaservices.com/academy/bamako mène à la même page.
 fs.mkdirSync(path.join(OUT, 'bamako'), { recursive: true });
-fs.writeFileSync(path.join(OUT, 'bamako', 'index.html'), `<!doctype html><meta charset="utf-8"><title>Formation Minta Academy à Bamako</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE_URL}bamako.html"><meta http-equiv="refresh" content="0; url=../bamako.html"><script>location.replace('../bamako.html' + location.hash)</script><a href="../bamako.html">Formation Minta Academy à Bamako</a>\n`);
+fs.writeFileSync(path.join(OUT, 'bamako', 'index.html'), `<!doctype html><meta charset="utf-8"><title>Formation Minta Academy en direct</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE_URL}bamako.html"><meta http-equiv="refresh" content="0; url=../bamako.html"><script>location.replace('../bamako.html' + location.hash)</script><a href="../bamako.html">Formation Minta Academy en direct</a>\n`);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...modules.map((m) => `${m.slug}.html`), 'bamako.html', 'entreprises.html'].map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Site généré dans site/ : accueil, ${modules.length} modules, Bamako, entreprises.`);
