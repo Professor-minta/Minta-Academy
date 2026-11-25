@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'site');
 const SITE_URL = 'https://mintaservices.com/academy/';
 const WHATSAPP = '22377295259';
-const EMAIL = 'professorminta@gmail.com';
+const EMAIL = 'contact@mintaservices.com';
 const GITHUB = 'https://github.com/Professor-minta/Minta-Academy';
 const VERSION = '7';
 // Première promotion en direct : change ces lignes, puis lance « npm run build ».
