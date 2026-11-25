@@ -35,7 +35,7 @@ Les 12 séances reprennent l'essentiel des [10 modules du cours en ligne](./), a
 | Formule | Prix | Compris |
 |---|---|---|
 | **Formation complète**, 12 séances sur 3 semaines | 75 000 FCFA | Domaine et serveur pendant la formation, attestation, suivi WhatsApp d'un mois |
-| **Étudiant**, 12 séances sur 3 semaines | 50 000 FCFA | La même chose, sur présentation de la carte d'étudiant |
+| **Étudiant**, 12 séances sur 3 semaines | 50 000 FCFA | La même chose, avec une photo de la carte d'étudiant |
 | **Atelier d'un sujet**, 1 journée | 15 000 FCFA | Pratique guidée, fichiers, groupe WhatsApp |
 | **En entreprise**, en ligne ou sur place | Dès 300 000 FCFA, sur devis | Jusqu'à 10 personnes |
 
