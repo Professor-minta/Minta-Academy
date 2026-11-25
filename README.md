@@ -46,7 +46,7 @@ Chaque module contient la leçon, les commandes à copier, un exercice et des qu
 
 ## La formation en présentiel à Bamako
 
-Les cours en ligne sont gratuits. La formation à Bamako est payante : 12 séances avec un formateur, **du lundi 7 au jeudi 24 décembre 2026**, du lundi au jeudi de 18 h à 20 h. **75 000 FCFA** (50 000 FCFA pour les étudiants), 15 places. Voir [le programme et la pré-inscription](https://mintaservices.com/academy/bamako.html).
+Les cours en ligne sont gratuits. La formation en direct est payante : 12 séances sur Google Meet avec un formateur, depuis Ségou, **du lundi 7 au jeudi 24 décembre 2026**, du lundi au jeudi de 18 h à 20 h. **75 000 FCFA** (50 000 FCFA pour les étudiants), 15 places. Voir [le programme et la pré-inscription](https://mintaservices.com/academy/bamako.html).
 
 Pour changer les dates ou le prix : `PROMO` en haut de `scripts/build.js` et `pages/bamako.md`, puis `npm run build`.
 
