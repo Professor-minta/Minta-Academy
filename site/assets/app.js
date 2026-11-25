@@ -58,14 +58,14 @@
     const data = new FormData(inscription);
     const value = (name) => String(data.get(name) || '').trim();
     const lines = [
-      'Bonjour Minta Academy, je souhaite me pré-inscrire à la formation en direct (Google Meet, depuis Ségou).',
+      inscription.dataset.intro || 'Bonjour Minta Academy, je souhaite me pré-inscrire à la formation en direct (Google Meet, depuis Ségou).',
       '',
       `Nom : ${value('nom')}`,
-      `WhatsApp : ${value('tel')}`,
-      `Formule : ${value('formule')}`,
-      `Disponibilités : ${value('dispo')}`,
-      `Ordinateur portable : ${value('pc')}`
+      `WhatsApp : ${value('tel')}`
     ];
+    for (const [name, label] of [['formule', 'Formule'], ['niveau', 'Niveau en anglais'], ['dispo', 'Disponibilités'], ['decouverte', 'Séance découverte du 5 décembre'], ['pc', 'Ordinateur portable']]) {
+      if (value(name)) lines.push(`${label} : ${value(name)}`);
+    }
     if (value('quartier')) lines.push(`Quartier ou ville : ${value('quartier')}`);
     window.location.href = `https://wa.me/${inscription.dataset.inscription}?text=${encodeURIComponent(lines.join('\n'))}`;
   });

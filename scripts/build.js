@@ -9,7 +9,7 @@ const SITE_URL = 'https://mintaservices.com/academy/';
 const WHATSAPP = '22377295259';
 const EMAIL = 'contact@mintaservices.com';
 const GITHUB = 'https://github.com/Professor-minta/Minta-Academy';
-const VERSION = '7';
+const VERSION = '8';
 // Première promotion en direct : change ces lignes, puis lance « npm run build ».
 const PROMO = {
   debut: 'lundi 7 décembre 2026',
@@ -18,6 +18,8 @@ const PROMO = {
   prix: '75 000 FCFA',
   prixEtudiant: '50 000 FCFA',
 };
+
+const ANGLAIS = { debut: 'mercredi 9 décembre 2026', fin: 'dimanche 7 mars 2027', decouverte: 'samedi 5 décembre 2026 à 10 h', prix: '15 000 FCFA' };
 
 const escape = (text) => String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const slugify = (text) => String(text).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -69,7 +71,7 @@ const modules = fs.readdirSync(path.join(ROOT, 'modules')).filter((f) => /^\d{2}
 const logo = (prefix = '') => `<img class="logo-mark" src="${prefix}assets/minta-academy-192.png" alt="" width="34" height="34">`;
 
 function page({ title, description, body, current, prefix = '' }) {
-  const nav = [['index.html', 'Cours', 'cours'], ['bamako.html', 'Formation en direct', 'bamako'], ['entreprises.html', 'Entreprises', 'entreprises']]
+  const nav = [['index.html', 'Cours', 'cours'], ['bamako.html', 'Formation en direct', 'bamako'], ['anglais.html', 'Anglais', 'anglais'], ['entreprises.html', 'Entreprises', 'entreprises']]
     .map(([href, label, key]) => `<a href="${prefix}${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return `<!doctype html>
 <html lang="fr">
@@ -168,6 +170,14 @@ function home() {
     <p>Les 10 modules ci-dessous, et plus encore, en 12 séances en direct sur Google Meet, avec un formateur, un vrai serveur et un groupe. Tu suis de chez toi, partout au Mali. Première promotion : <strong>du ${PROMO.debut} au ${PROMO.fin}</strong>, ${PROMO.horaire}. ${PROMO.prix}, ${PROMO.prixEtudiant} pour les étudiants. 15 places.</p>
   </div>
   <a class="btn btn-gold" href="bamako.html">Voir le programme et se pré-inscrire</a>
+</section>
+
+<section class="pro pro-bamako" aria-labelledby="anglais-titre">
+  <div>
+    <h2 id="anglais-titre">Practical English, avec le Professeur</h2>
+    <p>Parler anglais avec confiance en 3 mois : Google Meet le samedi et le dimanche à 10 h, la leçon du mercredi et un défi chaque jour sur WhatsApp. ${ANGLAIS.prix} par mois, sans frais d'inscription. Début le ${ANGLAIS.debut}, séance découverte gratuite le ${ANGLAIS.decouverte}.</p>
+  </div>
+  <a class="btn btn-gold" href="anglais.html">Voir le programme et se pré-inscrire</a>
 </section>
 ${promoVideo()}
 
@@ -323,14 +333,65 @@ ${html}
   return page({ title: 'Formation Minta Academy en direct : début le 7 décembre 2026, 15 places', description: data.description, body: content, current: 'bamako' });
 }
 
+function anglais() {
+  const { data, body } = frontMatter(fs.readFileSync(path.join(ROOT, 'pages', 'anglais.md'), 'utf8'));
+  const html = markdown().render(body);
+  const question = 'Bonjour, j’ai une question sur le cours Practical English.';
+  const content = `
+<div class="ent">
+  <header class="ent-head">
+    <h1>${escape(data.titre)}</h1>
+    <ul class="facts">
+      <li>Début : ${ANGLAIS.debut}</li>
+      <li>3 mois, 36 leçons</li>
+      <li>Google Meet le samedi et le dimanche, 10 h</li>
+      <li>20 places par groupe</li>
+      <li>${ANGLAIS.prix} par mois, sans frais d'inscription</li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn-gold" href="#inscription">Me pré-inscrire</a>
+      <a class="btn btn-line" href="${wa(question)}" target="_blank" rel="noopener">Poser une question sur WhatsApp</a>
+    </div>
+  </header>
+  <div class="prose prose-ent">
+${html}
+  </div>
+  <section class="inscription" id="inscription" aria-labelledby="inscription-titre">
+    <h2 id="inscription-titre">Pré-inscription</h2>
+    <p>Gratuite et sans engagement. Le formulaire prépare un message WhatsApp : tu n'as plus qu'à l'envoyer.</p>
+    <form class="form" data-inscription="${WHATSAPP}" data-intro="Bonjour Minta Academy, je souhaite me pré-inscrire au cours Practical English.">
+      <label>Nom et prénom<input name="nom" required autocomplete="name"></label>
+      <label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+223 …"></label>
+      <label>Ton niveau en anglais<select name="niveau" required>
+        <option>Je comprends un peu, mais je parle peu</option>
+        <option>Je parle un peu, avec des fautes</option>
+        <option>Je parle assez bien, je veux être plus à l'aise</option>
+      </select></label>
+      <label>La séance découverte gratuite du 5 décembre, à 10 h<select name="decouverte">
+        <option>Oui, je viens</option>
+        <option>Non, je commence directement le 9 décembre</option>
+      </select></label>
+      <label>Ton quartier ou ta ville <small>(facultatif)</small><input name="quartier" autocomplete="address-level2"></label>
+      <button class="btn btn-gold" type="submit">Envoyer ma pré-inscription sur WhatsApp</button>
+      <p class="form-note">Rien n'est enregistré sur le site : tes informations partent seulement dans le message WhatsApp que tu envoies. Sans WhatsApp, écris à <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+    </form>
+  </section>
+</div>`;
+  return page({ title: 'Practical English : parler anglais avec confiance en 3 mois, Minta Academy', description: data.description, body: content, current: 'anglais' });
+}
+
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 for (const f of fs.readdirSync(OUT)) if (f.endsWith('.html')) fs.unlinkSync(path.join(OUT, f));
 fs.writeFileSync(path.join(OUT, 'index.html'), home());
 modules.forEach((m, i) => fs.writeFileSync(path.join(OUT, `${m.slug}.html`), modulePage(m, i)));
 fs.writeFileSync(path.join(OUT, 'entreprises.html'), entreprises());
 fs.writeFileSync(path.join(OUT, 'bamako.html'), bamako());
+fs.writeFileSync(path.join(OUT, 'anglais.html'), anglais());
+// L'adresse courte mintaservices.com/academy/anglais mène au cours d'anglais.
+fs.mkdirSync(path.join(OUT, 'anglais'), { recursive: true });
+fs.writeFileSync(path.join(OUT, 'anglais', 'index.html'), `<!doctype html><meta charset="utf-8"><title>Practical English, Minta Academy</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE_URL}anglais.html"><meta http-equiv="refresh" content="0; url=../anglais.html"><script>location.replace('../anglais.html' + location.hash)</script><a href="../anglais.html">Practical English, Minta Academy</a>\n`);
 // L'adresse courte mintaservices.com/academy/bamako mène à la même page.
 fs.mkdirSync(path.join(OUT, 'bamako'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'bamako', 'index.html'), `<!doctype html><meta charset="utf-8"><title>Formation Minta Academy en direct</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE_URL}bamako.html"><meta http-equiv="refresh" content="0; url=../bamako.html"><script>location.replace('../bamako.html' + location.hash)</script><a href="../bamako.html">Formation Minta Academy en direct</a>\n`);
-fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...modules.map((m) => `${m.slug}.html`), 'bamako.html', 'entreprises.html'].map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log(`Site généré dans site/ : accueil, ${modules.length} modules, Bamako, entreprises.`);
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...modules.map((m) => `${m.slug}.html`), 'bamako.html', 'anglais.html', 'entreprises.html'].map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+console.log(`Site généré dans site/ : accueil, ${modules.length} modules, formation en direct, anglais, entreprises.`);
