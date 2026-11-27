@@ -63,7 +63,7 @@
       `Nom : ${value('nom')}`,
       `WhatsApp : ${value('tel')}`
     ];
-    for (const [name, label] of [['formule', 'Formule'], ['niveau', 'Niveau en anglais'], ['dispo', 'Disponibilités'], ['decouverte', 'Séance découverte du 5 décembre'], ['pc', 'Ordinateur portable']]) {
+    for (const [name, label] of [['formule', 'Formule'], ['niveau', 'Niveau en anglais'], ['dispo', 'Disponibilités'], ['pc', 'Ordinateur portable'], ['comptes', 'Domaine et serveur']]) {
       if (value(name)) lines.push(`${label} : ${value(name)}`);
     }
     if (value('quartier')) lines.push(`Quartier ou ville : ${value('quartier')}`);

@@ -2,7 +2,7 @@
   "name": "minta-academy",
   "version": "1.0.0",
   "private": true,
-  "description": "Formation gratuite et ouverte Minta Academy : cours et site web",
+  "description": "Minta Academy : supports de cours réservés aux élèves inscrits et site web des formations",
   "scripts": {
     "build": "node scripts/build.js"
   },
