@@ -89,7 +89,7 @@ function page({ title, description, body, current, prefix = '' }) {
 <meta property="og:image" content="${SITE_URL}assets/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo de Minta Academy : cours tech gratuits et formation en direct">
+<meta property="og:image:alt" content="Logo de Minta Academy : cours tech en libre accès et formation accompagnée en direct">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE_URL}assets/partage.jpg">
 <link rel="icon" href="${prefix}assets/minta-academy-192.png" type="image/png">
@@ -113,7 +113,7 @@ ${body}
 <footer class="foot">
   <div class="foot-in">
     <p class="foot-brand">${logo(prefix)}<span>Minta Academy, par Minta Services. Missira, Ségou, Mali.</span></p>
-    <p>Les cours sont sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> : copie-les, traduis-les et partage-les en citant Minta Academy.</p>
+    <p>Les modules en ligne sont sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> : copie-les, traduis-les et partage-les en citant Minta Academy. La formation accompagnée en direct est un service payant de Minta Services.</p>
     <p><a href="${wa('Bonjour, j’ai une question sur Minta Academy.')}" target="_blank" rel="noopener">WhatsApp +223 77 29 52 59</a> <a href="mailto:${EMAIL}">${EMAIL}</a> <a href="https://ia.mintaservices.com" target="_blank" rel="noopener">Mande-IA</a> <a href="https://mintaservices.com" target="_blank" rel="noopener">mintaservices.com</a></p>
   </div>
 </footer>
@@ -147,7 +147,7 @@ function home() {
 <section class="hero">
   <div class="hero-text">
     <h1>Construis ton propre cloud et ta propre IA.</h1>
-    <p class="lead">Minta Academy est une formation <strong>gratuite et ouverte</strong>, en français, pensée pour le Mali. Dix modules pratiques, du nom de domaine jusqu'à une intelligence artificielle qui tourne sur ta machine, sans internet.</p>
+    <p class="lead">Minta Academy, ce sont <strong>dix modules en libre accès</strong>, en français, pensés pour le Mali : du nom de domaine jusqu'à une intelligence artificielle qui tourne sur ta machine, sans internet. Pour être guidé par un formateur, il y a la <a href="bamako.html">formation accompagnée en direct</a>, qui est payante.</p>
     <div class="actions">
       <a class="btn btn-gold" href="${modules[0].slug}.html" data-resume>Commencer le module 1</a>
       <a class="btn btn-line" href="bamako.html#inscription">M'inscrire à la formation en direct</a>
@@ -215,7 +215,7 @@ ${promoVideo()}
     <a class="link-card" href="https://ia.mintaservices.com" target="_blank" rel="noopener"><strong>Demande à Mande-IA</strong><span>L'assistant en ligne répond en bambara, en français et en anglais.</span></a>
   </div>
 </section>`;
-  return page({ title: 'Minta Academy : formation gratuite cloud, serveurs et IA locale', description: 'Formation gratuite et ouverte, en français, pensée pour le Mali : nom de domaine, VPS, aaPanel, Node.js, Python, Ollama et Mande-IA v3 sans internet.', body, current: 'cours' });
+  return page({ title: 'Minta Academy : cours en libre accès cloud, serveurs et IA locale', description: 'Dix modules en libre accès, en français, pensés pour le Mali : nom de domaine, VPS, aaPanel, Node.js, Python, Ollama et Mande-IA v3 sans internet.', body, current: 'cours' });
 }
 
 function modulePage(m, index) {
@@ -305,7 +305,7 @@ ${html}
   </div>
   <section class="inscription" id="inscription" aria-labelledby="inscription-titre">
     <h2 id="inscription-titre">Pré-inscription</h2>
-    <p>Gratuite et sans engagement. Le formulaire prépare un message WhatsApp : tu n'as plus qu'à l'envoyer.</p>
+    <p>Sans engagement. Le formulaire prépare un message WhatsApp : tu n'as plus qu'à l'envoyer.</p>
     <form class="form" data-inscription="${WHATSAPP}">
       <label>Nom et prénom<input name="nom" required autocomplete="name"></label>
       <label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+223 …"></label>
@@ -358,7 +358,7 @@ ${html}
   </div>
   <section class="inscription" id="inscription" aria-labelledby="inscription-titre">
     <h2 id="inscription-titre">Pré-inscription</h2>
-    <p>Gratuite et sans engagement. Le formulaire prépare un message WhatsApp : tu n'as plus qu'à l'envoyer.</p>
+    <p>Sans engagement. Le formulaire prépare un message WhatsApp : tu n'as plus qu'à l'envoyer.</p>
     <form class="form" data-inscription="${WHATSAPP}" data-intro="Bonjour Minta Academy, je souhaite me pré-inscrire au cours Practical English.">
       <label>Nom et prénom<input name="nom" required autocomplete="name"></label>
       <label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+223 …"></label>

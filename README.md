@@ -1,9 +1,23 @@
 # Minta Academy
 
-**Formation gratuite et ouverte : cloud, serveurs et intelligence artificielle locale.**
+**Cours en libre accès et formation accompagnée : cloud, serveurs et intelligence artificielle locale.**
 Par **Minta Services**, Missira, Ségou, Mali.
 
-La connaissance ne se vend pas : les 10 modules sont gratuits, en français, et libres de copie. Ils vont du nom de domaine jusqu'à une intelligence artificielle qui tourne sur ta propre machine, sans internet, avec le modèle **Mande-IA v3**.
+Ce dépôt contient les **10 modules de Minta Academy : un contenu pédagogique en libre accès**, en français, que chacun peut lire seul et copier en citant la source (licence CC BY 4.0). Ils vont du nom de domaine jusqu'à une intelligence artificielle qui tourne sur ta propre machine, sans internet, avec le modèle **Mande-IA v3**.
+
+Ces modules ne sont pas la formation accompagnée. La **formation accompagnée en direct sur Google Meet** est un **service payant** de Minta Services, décrit plus bas.
+
+## Deux choses différentes
+
+| | Les modules en ligne (ce dépôt) | La formation accompagnée en direct |
+|---|---|---|
+| Ce que c'est | Des supports de cours à lire et pratiquer seul | 12 séances en direct sur Google Meet, avec un formateur |
+| Accès | Libre, sans inscription | Sur inscription, 15 places par promotion |
+| Prix | Aucun | **75 000 FCFA** (50 000 FCFA pour les étudiants) |
+| Formateur qui guide et corrige | Non | Oui |
+| Domaine et serveur pour pratiquer | Non, tu utilises les tiens | Oui, pendant la formation |
+| Groupe et suivi WhatsApp d'un mois | Non | Oui |
+| Attestation | Non | Oui, après le projet final |
 
 [![Site](https://img.shields.io/badge/Cours_en_ligne-mintaservices.com%2Facademy-14213d?style=flat-square)](https://mintaservices.com/academy/)
 [![Mande-IA v3](https://img.shields.io/badge/Ollama-professor--minta%2Fmande--ia.v3-f2b705?style=flat-square)](https://ollama.com/Professor-Minta/Mande-ia.v3)
@@ -44,9 +58,9 @@ Chaque module contient la leçon, les commandes à copier, un exercice et des qu
 | [`ressources/python`](ressources/python) | Scripts de sauvegarde, de surveillance de sites et de calcul sur CSV | 7 |
 | [`ressources/ollama`](ressources/ollama) | `Modelfile` d'exemple et scripts pour lancer Open WebUI hors ligne | 8 et 9 |
 
-## La formation en présentiel à Bamako
+## La formation accompagnée en direct (payante)
 
-Les cours en ligne sont gratuits. La formation en direct est payante : 12 séances sur Google Meet avec un formateur, depuis Ségou, **du lundi 7 au jeudi 24 décembre 2026**, du lundi au jeudi de 18 h à 20 h. **75 000 FCFA** (50 000 FCFA pour les étudiants), 15 places. Voir [le programme et la pré-inscription](https://mintaservices.com/academy/bamako.html).
+La formation accompagnée est un service payant, distinct des modules : 12 séances sur Google Meet avec un formateur, depuis Ségou, **du lundi 7 au jeudi 24 décembre 2026**, du lundi au jeudi de 18 h à 20 h. **75 000 FCFA** (50 000 FCFA pour les étudiants), 15 places. Voir [le programme et la pré-inscription](https://mintaservices.com/academy/bamako.html).
 
 Pour changer les dates ou le prix : `PROMO` en haut de `scripts/build.js` et `pages/bamako.md`, puis `npm run build`.
 
