@@ -11,7 +11,7 @@ Tu comprends l'anglais, mais tu bloques quand il faut parler ? Ce cours est fait
 - **Le mercredi sur WhatsApp** : la leçon de la semaine, avec une courte vidéo, les phrases clés, l'audio et un devoir en message vocal.
 - **Chaque jour sur WhatsApp** : un petit défi de 5 minutes pour pratiquer.
 - **Début** : mercredi 9 décembre 2026. **Fin** : dimanche 7 mars 2027. Pause des fêtes du 28 décembre au 3 janvier.
-- **Séance découverte gratuite** : samedi 5 décembre 2026 à 10 h, sur Google Meet.
+- **Pour découvrir avant de t'inscrire** : nos vidéos gratuites sur WhatsApp et sur nos réseaux sociaux. Écris-nous pour rejoindre la communauté Minta Services.
 
 ## Pour qui
 
@@ -46,7 +46,6 @@ Pour les élèves, étudiants, enseignants, commerçants et travailleurs **qui o
 |---|---|
 | Cours complet, 3 mois | **15 000 FCFA par mois**, soit 45 000 FCFA |
 | Frais d'inscription | **Aucun** |
-| Séance découverte du 5 décembre | **Gratuite** |
 
 Le mois se paie avant son premier cours (avant le 9 décembre, le 13 janvier et le 10 février), par Orange Money ou Moov Money, avec un reçu. **20 places par groupe**, attribuées dans l'ordre des paiements. Une attestation de participation est remise à la fin du cours.
 

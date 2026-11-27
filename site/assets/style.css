@@ -41,7 +41,8 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.1; letter-spacing: -0.0
 .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 12px var(--gutter); background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 19px/1 var(--display); margin-right: auto; }
 .logo-mark { width: 34px; height: 34px; flex: none; border-radius: 50%; }
-.nav { display: flex; gap: 4px; }
+.nav { display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.nav a { white-space: nowrap; }
 .nav a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px; padding: 8px 12px; border-radius: 999px; }
 .nav a:hover { background: var(--surface); }
 .nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
@@ -213,8 +214,8 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.1; letter-spacing: -0.0
 .form input, .form select { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font: 400 17px/1.4 var(--text); }
 .form-note { margin: 0; font-size: 15px; color: var(--mute); }
 @media (min-width: 720px) { .form { grid-template-columns: 1fr 1fr; } .form .btn, .form-note { grid-column: 1 / -1; } }
-@media (max-width: 560px) { .nav a[href^="https://github.com"] { display: none; } }
-@media (max-width: 400px) { .top { gap: 10px; } .nav { gap: 2px; } .nav a { padding: 8px 8px; font-size: 14.5px; } }
+@media (max-width: 420px) { .nav a[href$="index.html"] { display: none; } }
+@media (max-width: 400px) { .top { gap: 8px; } .nav { gap: 0; } .nav a { padding: 8px 7px; font-size: 14px; } }
 
 .promo-video { max-width: 1240px; margin: clamp(32px, 5vw, 56px) auto; padding: 0 var(--gutter); display: grid; gap: 28px; align-items: center; }
 .ent .promo-video { padding: 0; margin: 40px 0 0; }

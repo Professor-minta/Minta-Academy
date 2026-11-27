@@ -28,7 +28,7 @@ Nous vérifions votre matériel lors du premier échange. Souvent, un ordinateur
 
 ## Le prix
 
-Le prix dépend du nombre de postes, du matériel et du suivi choisi : il est fixé **sur devis**. Les modules en ligne de Minta Academy restent en libre accès pour vos employés ; la formation accompagnée de l'équipe fait partie du devis.
+Le prix dépend du nombre de postes, du matériel et du suivi choisi : il est fixé **sur devis**. La formation de votre équipe fait partie du devis.
 
 ## Vos données
 
