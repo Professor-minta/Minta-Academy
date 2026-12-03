@@ -52,3 +52,14 @@ Minta Services installe Mande-IA **dans les locaux** des entreprises, écoles et
 ## Contact
 
 WhatsApp [+223 77 29 52 59](https://wa.me/22377295259) · contact@mintaservices.com · [mintaservices.com](https://mintaservices.com)
+
+
+## Demander et vérifier un paiement Minta Academy avec PayDunya DMP
+
+Minta Academy fonctionne comme un site statique. Après avoir confirmé une pré-inscription sur WhatsApp, créez une demande PayDunya DMP depuis le dossier du dépôt, sur le serveur ou un ordinateur avec Node.js. Le script renvoie un lien que vous partagez vous-même sur WhatsApp. Le site ne prélève pas de paiement et ne crée pas automatiquement les inscriptions.
+
+1. Après l’acceptation du compte marchand, créez une application PayDunya distincte pour Minta Academy et activez-la en production. Copiez le fichier .env.example vers .env, puis remplissez les trois clés de production de cette application. Le DMP exige le mode de production ; le script demande de taper CREER avant d’envoyer une vraie demande. Gardez .env privé.
+2. Lancez npm run paydunya:dmp, choisissez la formation et qui prend en charge les frais PayDunya, puis saisissez le nom et l’e-mail ou le téléphone du client. Envoyez au client le lien et la référence affichés par le script.
+3. Après le paiement, lancez npm run paydunya:check et entrez la référence. Confirmez la place uniquement après l’état completed.
+
+Les montants sont fixés dans scripts/paydunya-dmp.js : formation tech complète 75 000 FCFA, tarif étudiant 50 000 FCFA (vérifiez l’inscription étudiante), atelier 15 000 FCFA et Practical English 15 000 FCFA par mois. Les offres sur devis se règlent après acceptation du devis, pas avec ces choix. Consultez les conditions sur https://mintaservices.com/academy/conditions.html et la politique de remboursement sur https://mintaservices.com/academy/remboursement.html.
