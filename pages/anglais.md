@@ -47,7 +47,7 @@ Pour les élèves, étudiants, enseignants, commerçants et travailleurs **qui o
 | Cours complet, 3 mois | **15 000 FCFA par mois**, soit 45 000 FCFA |
 | Frais d'inscription | **Aucun** |
 
-Le mois se paie avant son premier cours (avant le 9 décembre, le 13 janvier et le 10 février), par Orange Money ou Moov Money, avec un reçu. **20 places par groupe**, attribuées dans l'ordre des paiements. Une attestation de participation est remise à la fin du cours.
+Après confirmation de ta pré-inscription sur WhatsApp, nous t'envoyons un lien PayDunya pour régler le premier mois. Chaque mois suivant se paie avec une nouvelle demande : aucun prélèvement automatique. **20 places par groupe**, attribuées dans l'ordre des paiements. Une attestation de participation est remise à la fin du cours.
 
 ## Ce qu'il te faut
 
