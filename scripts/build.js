@@ -108,7 +108,7 @@ ${body}
   <div class="foot-in">
     <p class="foot-brand">${logo(prefix)}<span>Minta Academy, par Minta Services. Missira, Ségou, Mali.</span></p>
     <p>Les supports de cours sont réservés aux élèves inscrits. © 2026 Minta Services.</p>
-    <p><a href="${wa('Bonjour, j’ai une question sur Minta Academy.')}" target="_blank" rel="noopener">WhatsApp +223 77 29 52 59</a> <a href="mailto:${EMAIL}">${EMAIL}</a> <a href="https://ia.mintaservices.com" target="_blank" rel="noopener">Mande-IA</a> <a href="https://mintaservices.com" target="_blank" rel="noopener">mintaservices.com</a></p>
+    <p><a href="${wa('Bonjour, j’ai une question sur Minta Academy.')}" target="_blank" rel="noopener">WhatsApp +223 77 29 52 59</a> <a href="mailto:${EMAIL}">${EMAIL}</a> <a href="https://ia.mintaservices.com" target="_blank" rel="noopener">Mande-IA</a> <a href="https://mintaservices.com" target="_blank" rel="noopener">mintaservices.com</a> <a href="${prefix}conditions.html">Conditions d’utilisation</a> <a href="${prefix}remboursement.html">Politique de remboursement</a></p>
   </div>
 </footer>
 <script src="${prefix}assets/app.js?v=${VERSION}" defer></script>
@@ -318,12 +318,19 @@ ${html}
   return page({ title: 'Practical English : parler anglais avec confiance en 3 mois, Minta Academy', description: data.description, body: content, current: 'anglais' });
 }
 
+function legalPage(file) {
+  const { data, body } = frontMatter(fs.readFileSync(path.join(ROOT, 'pages', file), 'utf8'));
+  return page({ title: data.titre, description: data.description, body: '<article class="prose prose-ent">\n' + markdown().render(body) + '\n</article>', current: '' });
+}
+
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 for (const f of fs.readdirSync(OUT)) if (f.endsWith('.html')) fs.unlinkSync(path.join(OUT, f));
 fs.writeFileSync(path.join(OUT, 'index.html'), home());
 fs.writeFileSync(path.join(OUT, 'entreprises.html'), entreprises());
 fs.writeFileSync(path.join(OUT, 'bamako.html'), bamako());
 fs.writeFileSync(path.join(OUT, 'anglais.html'), anglais());
+fs.writeFileSync(path.join(OUT, 'conditions.html'), legalPage('conditions.md'));
+fs.writeFileSync(path.join(OUT, 'remboursement.html'), legalPage('remboursement.md'));
 // L'adresse courte mintaservices.com/academy/anglais mène au cours d'anglais.
 fs.mkdirSync(path.join(OUT, 'anglais'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'anglais', 'index.html'), `<!doctype html><meta charset="utf-8"><title>Practical English, Minta Academy</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE_URL}anglais.html"><meta http-equiv="refresh" content="0; url=../anglais.html"><script>location.replace('../anglais.html' + location.hash)</script><a href="../anglais.html">Practical English, Minta Academy</a>\n`);
@@ -334,5 +341,5 @@ fs.writeFileSync(path.join(OUT, 'bamako', 'index.html'), `<!doctype html><meta c
 for (const f of fs.readdirSync(path.join(ROOT, 'modules')).filter((n) => /^\d{2}-.+\.md$/.test(n))) {
   fs.writeFileSync(path.join(OUT, f.replace(/\.md$/, '.html')), `<!doctype html><meta charset="utf-8"><title>Formation tech Minta Academy</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE_URL}bamako.html"><meta http-equiv="refresh" content="0; url=bamako.html"><script>location.replace('bamako.html')</script><a href="bamako.html">Formation tech Minta Academy</a>\n`);
 }
-fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'bamako.html', 'anglais.html', 'entreprises.html'].map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log('Site généré dans site/ : accueil, formation tech, anglais, entreprises.');
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'bamako.html', 'anglais.html', 'entreprises.html', 'conditions.html', 'remboursement.html'].map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+console.log('Site généré dans site/ : accueil, formations, conditions, remboursements.');
