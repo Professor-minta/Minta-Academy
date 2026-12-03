@@ -15,7 +15,7 @@ Si Minta Services annule une formation ou ne peut pas fournir les séances payé
 
 ## Mande-IA Pro
 
-Si ton paiement a été débité mais que Pro n’a pas été activé, écris-nous avec la référence de transaction : nous vérifierons le paiement, puis activerons Pro ou rembourserons le montant concerné si l’accès ne peut pas être rétabli. Un double paiement pour la même formule peut aussi être remboursé. Un abonnement Pro déjà activé et normalement accessible n’est pas remboursé simplement parce que tu changes d’avis.
+Si ton paiement a été débité mais que Pro n’a pas été activé, écris-nous avec la référence de transaction : nous vérifierons le paiement, puis activerons Pro ou rembourserons le montant concerné si l’accès ne peut pas être rétabli. Un double paiement pour la même formule peut aussi être remboursé. Si un problème technique important empêche l’usage normal de Pro et que nous ne pouvons pas le résoudre, écris-nous pour demander le remboursement de l’achat concerné. Un abonnement Pro déjà activé et normalement accessible n’est pas remboursé simplement parce que tu changes d’avis.
 
 ## Demander un remboursement
 
