@@ -50,7 +50,7 @@ Le prix de la formation **ne comprend pas** de nom de domaine ni de serveur. Le 
 
 1. **Tu te pré-inscris** avec le formulaire ci-dessous (adresse courte de cette page : mintaservices.com/academy/bamako, elle reste la même). Elle ne t'engage à rien.
 2. **Nous t'écrivons sur WhatsApp** pour répondre à tes questions et t'envoyer le lien Google Meet.
-3. Après confirmation de ta pré-inscription sur WhatsApp, nous t'envoyons un lien PayDunya pour régler la formule choisie. Ta place est réservée quand le paiement est confirmé. Tu reçois une confirmation PayDunya.
+3. **Tu paies par Orange Money, Moov Money ou Wave.** Après confirmation de ta pré-inscription, nous t'envoyons sur WhatsApp le montant et le numéro marchand de Minta Services. Tu paies, tu nous envoies la capture ou le SMS de confirmation, et nous te renvoyons un reçu. Ta place est réservée quand le paiement est vérifié. Paie seulement sur un numéro envoyé par le WhatsApp officiel +223 77 29 52 59 : nous ne demandons jamais ton code secret.
 4. **Tu te connectes avec un ordinateur** (portable ou de bureau) et une connexion internet : chaque séance est pratique. Prévois assez de forfait internet pour 2 heures de vidéo par séance.
 
 La première promotion compte **15 places**. Elles sont attribuées dans l'ordre des paiements.

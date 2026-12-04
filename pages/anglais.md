@@ -47,7 +47,7 @@ Pour les élèves, étudiants, enseignants, commerçants et travailleurs **qui o
 | Cours complet, 3 mois | **15 000 FCFA par mois**, soit 45 000 FCFA |
 | Frais d'inscription | **Aucun** |
 
-Après confirmation de ta pré-inscription sur WhatsApp, nous t'envoyons un lien PayDunya pour régler le premier mois. Chaque mois suivant se paie avec une nouvelle demande : aucun prélèvement automatique. **20 places par groupe**, attribuées dans l'ordre des paiements. Une attestation de participation est remise à la fin du cours.
+Après confirmation de ta pré-inscription sur WhatsApp, nous t'envoyons le numéro marchand de Minta Services pour payer le premier mois par Orange Money, Moov Money ou Wave. Tu nous envoies la capture du paiement et nous te renvoyons un reçu. Chaque mois suivant se paie de la même façon, avant son premier cours : aucun prélèvement automatique. Paie seulement sur un numéro envoyé par le WhatsApp officiel +223 77 29 52 59 : nous ne demandons jamais ton code secret. **20 places par groupe**, attribuées dans l'ordre des paiements. Une attestation de participation est remise à la fin du cours.
 
 ## Ce qu'il te faut
 
