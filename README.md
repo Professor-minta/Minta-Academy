@@ -54,7 +54,16 @@ Minta Services installe Mande-IA **dans les locaux** des entreprises, écoles et
 WhatsApp [+223 77 29 52 59](https://wa.me/22377295259) · contact@mintaservices.com · [mintaservices.com](https://mintaservices.com)
 
 
-## Demander et vérifier un paiement Minta Academy avec PayDunya DMP
+## Paiement direct par Orange Money, Moov Money ou Wave (en service)
+
+PayDunya ne traite plus les paiements au Mali depuis début décembre 2026 (perturbations avec les opérateurs maliens). En attendant, les élèves paient directement sur le numéro marchand de Minta Services.
+
+1. Après confirmation de la pré-inscription sur WhatsApp, envoyez à l'élève le montant et le numéro marchand Orange Money, Moov Money ou Wave de Minta Services (jamais un numéro personnel).
+2. Quand l'élève envoie sa capture, vérifiez le SMS de l'opérateur sur le téléphone marchand : montant exact et ID de transaction. Une capture seule ne suffit pas.
+3. Lancez `npm run recu`, choisissez la formule et entrez l'ID de transaction. Le script refuse un ID déjà enregistré, puis affiche le reçu à copier sur WhatsApp et le nombre de places payées (15 pour la formation tech, 20 pour Practical English).
+4. `npm run recu:liste` affiche tous les paiements enregistrés. Le registre est dans `~/minta-paiements/registre.csv` (hors du dépôt et du site, car il contient des noms et des numéros) ; changez l'emplacement avec la variable `REGISTRE_PAIEMENTS`.
+
+## Demander et vérifier un paiement Minta Academy avec PayDunya DMP (suspendu pour le Mali)
 
 Minta Academy fonctionne comme un site statique. Après avoir confirmé une pré-inscription sur WhatsApp, créez une demande PayDunya DMP depuis le dossier du dépôt, sur le serveur ou un ordinateur avec Node.js. Le script renvoie un lien que vous partagez vous-même sur WhatsApp. Le site ne prélève pas de paiement et ne crée pas automatiquement les inscriptions.
 

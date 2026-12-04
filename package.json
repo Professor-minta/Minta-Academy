@@ -6,7 +6,9 @@
   "scripts": {
     "build": "node scripts/build.js",
     "paydunya:dmp": "node scripts/paydunya-dmp.js create",
-    "paydunya:check": "node scripts/paydunya-dmp.js check"
+    "paydunya:check": "node scripts/paydunya-dmp.js check",
+    "recu": "node scripts/recu.js",
+    "recu:liste": "node scripts/recu.js liste"
   },
   "devDependencies": {
     "marked": "15.0.12"
