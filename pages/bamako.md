@@ -1,17 +1,17 @@
 ---
 titre: La formation Minta Academy en direct, depuis Ségou
-description: 12 séances en direct sur Google Meet, depuis Ségou, du 7 au 24 décembre 2026, depuis chez toi partout au Mali, pour mettre en ligne ton site, ton serveur et ton IA locale. 75 000 FCFA, 15 places.
+description: 12 séances en direct sur Google Meet, depuis Ségou, du 11 au 28 janvier 2027, depuis chez toi partout au Mali, pour mettre en ligne ton site, ton serveur et ton IA locale, et faire travailler Claude sur ta machine. 75 000 FCFA, 15 places.
 ---
 
 La formation tech de Minta Academy est une **formation payante**, en direct sur Google Meet : un formateur te guide en partageant son écran, tu pratiques sur ton ordinateur et tu avances avec un groupe. Tu la suis de chez toi, où que tu sois au Mali.
 
-## Les dates de la première promotion
+## Les dates de la prochaine promotion
 
-- **Début** : lundi 7 décembre 2026.
-- **Fin** : jeudi 24 décembre 2026, avec la présentation des projets.
+- **Début** : lundi 11 janvier 2027.
+- **Fin** : jeudi 28 janvier 2027, avec la présentation des projets.
 - **Horaire** : du lundi au jeudi, de 18 h à 20 h. Quatre séances par semaine, pendant trois semaines.
 - **Lieu** : en ligne, en direct sur Google Meet, depuis Ségou. Le lien de chaque séance est envoyé sur WhatsApp à chaque inscrit.
-- **Inscriptions** : jusqu'au vendredi 4 décembre 2026, ou dès que les 15 places sont prises.
+- **Inscriptions** : jusqu'au vendredi 8 janvier 2027, ou dès que les 15 places sont prises.
 
 ## Le programme : 12 séances
 
@@ -20,12 +20,12 @@ Les 12 séances vont du compte Gmail jusqu'à ton projet final, avec un formateu
 1. **Gmail et sécurité** : un compte professionnel bien protégé.
 2. **Payer en ligne depuis le Mali** : la carte qu'acceptent les services en ligne.
 3. **Ton nom de domaine** sur Namecheap.
-4. **Ton serveur** sur DigitalOcean.
+4. **Ton serveur** sur DigitalOcean, et **ton VPN** avec 3x-ui : VLESS, v2rayNG et V2Box.
 5. **aaPanel** : tes sites en ligne, avec HTTPS.
 6. **Sites PHP et Node.js** sur ton serveur.
 7. **Le fichier .env et GitHub** : tes clés à l'abri, ton code sauvegardé.
-8. **Un VPN avec 3x-ui** : VLESS, v2rayNG et V2Box.
-9. **L'IA locale** avec Ollama et Mande-IA v3.
+8. **L'IA locale** avec Ollama et Mande-IA v3.
+9. **Nouveau : Claude, MCP et Claude Code** : connecter l'IA à ta machine et à ton serveur, pour qu'elle travaille avec toi en temps réel.
 10. **Meta et WhatsApp Business** : vérifier ton entreprise et brancher WhatsApp.
 11. **L'OSINT éthique** : vérifier une information et protéger tes traces en ligne.
 12. **Ton projet final**, présenté devant le groupe.

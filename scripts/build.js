@@ -9,10 +9,10 @@ const SITE_URL = 'https://mintaservices.com/academy/';
 const WHATSAPP = '22377295259';
 const EMAIL = 'contact@mintaservices.com';
 const VERSION = '9';
-// Première promotion en direct : change ces lignes, puis lance « npm run build ».
+// Prochaine promotion en direct : change ces lignes, puis lance « npm run build ».
 const PROMO = {
-  debut: 'lundi 7 décembre 2026',
-  fin: 'jeudi 24 décembre 2026',
+  debut: 'lundi 11 janvier 2027',
+  fin: 'jeudi 28 janvier 2027',
   horaire: 'du lundi au jeudi, de 18 h à 20 h',
   prix: '75 000 FCFA',
   prixEtudiant: '50 000 FCFA',
@@ -141,7 +141,7 @@ function home() {
 <section class="pro pro-bamako" aria-labelledby="bamako-titre">
   <div>
     <h2 id="bamako-titre">La formation tech en direct, depuis Ségou</h2>
-    <p>12 séances en direct sur Google Meet, avec un formateur et un groupe : Gmail et sécurité, payer en ligne, ton domaine, ton serveur, aaPanel, Node.js, GitHub, un VPN, l'IA locale, WhatsApp Business, l'OSINT éthique et ton projet final. <strong>Du ${PROMO.debut} au ${PROMO.fin}</strong>, ${PROMO.horaire}. ${PROMO.prix}, ${PROMO.prixEtudiant} pour les étudiants. 15 places.</p>
+    <p>12 séances en direct sur Google Meet, avec un formateur et un groupe : Gmail et sécurité, payer en ligne, ton domaine, ton serveur et ton VPN, aaPanel, Node.js, GitHub, l'IA locale, <strong>nouveau : Claude, MCP et Claude Code</strong>, WhatsApp Business, l'OSINT éthique et ton projet final. <strong>Du ${PROMO.debut} au ${PROMO.fin}</strong>, ${PROMO.horaire}. ${PROMO.prix}, ${PROMO.prixEtudiant} pour les étudiants. 15 places.</p>
   </div>
   <a class="btn btn-gold" href="bamako.html">Voir le programme et se pré-inscrire</a>
 </section>
@@ -272,7 +272,7 @@ ${html}
     </form>
   </section>
 </div>`;
-  return page({ title: 'Formation Minta Academy en direct : début le 7 décembre 2026, 15 places', description: data.description, body: content, current: 'bamako' });
+  return page({ title: `Formation Minta Academy en direct : début le ${PROMO.debut.replace(/^\S+ /, '')}, 15 places`, description: data.description, body: content, current: 'bamako' });
 }
 
 function anglais() {

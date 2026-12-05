@@ -11,7 +11,7 @@ Les supports de cours ne sont pas publics : ne les copie pas et ne les partage p
 
 | Formation | Format | Prix |
 |---|---|---|
-| Formation tech | 12 séances sur Google Meet, du lundi 7 au jeudi 24 décembre 2026, du lundi au jeudi de 18 h à 20 h | 75 000 FCFA (50 000 FCFA pour les étudiants), 15 places |
+| Formation tech | 12 séances sur Google Meet, du lundi 11 au jeudi 28 janvier 2027, du lundi au jeudi de 18 h à 20 h (nouveau module : Claude, MCP et Claude Code) | 75 000 FCFA (50 000 FCFA pour les étudiants), 15 places |
 | Practical English | 3 mois, Google Meet le samedi et le dimanche à 10 h, leçon du mercredi sur WhatsApp | 15 000 FCFA par mois |
 
 Le domaine et le serveur ne sont pas compris : le formateur montre chaque inscription et chaque paiement à l'écran, et l'élève qui le souhaite crée et paie lui-même les siens.
