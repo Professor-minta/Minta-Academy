@@ -323,7 +323,7 @@ ${html}
 
 function legalPage(file) {
   const { data, body } = frontMatter(fs.readFileSync(path.join(ROOT, 'pages', file), 'utf8'));
-  return page({ title: data.titre, description: data.description, body: '<article class="prose prose-ent">\n' + markdown().render(body) + '\n</article>', current: '' });
+  return page({ title: data.titre, description: data.description, body: `<article class="prose prose-ent">\n<h1>${escape(data.titre)}</h1>\n${markdown().render(body)}\n</article>`, current: '' });
 }
 
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
