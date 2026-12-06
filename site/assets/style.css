@@ -224,3 +224,33 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.1; letter-spacing: -0.0
 .promo-video p { color: var(--mute); max-width: 34em; margin: 12px 0 20px; }
 .promo-video .facts { margin-bottom: 0; }
 @media (min-width: 760px) { .promo-video { grid-template-columns: 300px 1fr; gap: 40px; } }
+
+/* Finitions Minta Services */
+.foot-minta { display: inline-flex; align-items: center; gap: 14px; width: fit-content; margin: 6px 0 4px; padding: 10px 18px 10px 16px; border-radius: 14px; background: #0b1724; color: #a3b4c2; font-size: 14px; text-decoration: none; transition: transform .25s, box-shadow .25s; }
+.foot-minta img { height: 30px; width: auto; }
+.foot-minta:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -16px rgba(11, 23, 36, .9); }
+.kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 7px 14px 7px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent); background: color-mix(in srgb, var(--gold) 12%, transparent); font-weight: 700; font-size: 15px; animation: monte .8s .05s cubic-bezier(.2, .8, .3, 1) both; }
+.kicker span { width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); animation: battement 2s ease-out infinite; }
+.hero h1 { animation: monte .9s .15s cubic-bezier(.2, .8, .3, 1) both; }
+.hero .lead { animation: monte .9s .3s cubic-bezier(.2, .8, .3, 1) both; }
+.hero .actions { animation: monte .9s .45s cubic-bezier(.2, .8, .3, 1) both; }
+.hero .terminal { animation: monte 1s .35s cubic-bezier(.2, .8, .3, 1) both; }
+.grad { background: linear-gradient(100deg, var(--leaf), var(--gold) 50%, var(--clay) 80%, var(--leaf)); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: degrade 7s ease-in-out infinite; }
+.btn { gap: 8px; transition: transform .2s cubic-bezier(.2, .9, .3, 1.3), background .2s, box-shadow .2s, color .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-gold { box-shadow: 0 12px 26px -14px rgba(242, 183, 5, .9); }
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after { content: ""; position: absolute; top: -40%; bottom: -40%; left: -60%; width: 40%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .6), transparent); animation: reflet 4.5s ease-in-out infinite; z-index: -1; }
+.link-card, .pro > div { transition: transform .3s cubic-bezier(.2, .8, .3, 1), border-color .3s, box-shadow .3s; }
+.link-card:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(10, 20, 50, .6); }
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2, .8, .3, 1), transform .8s cubic-bezier(.2, .8, .3, 1); transition-delay: var(--d, 0s); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+@keyframes monte { from { opacity: 0; transform: translateY(18px); } }
+@keyframes battement { 0% { box-shadow: 0 0 0 0 rgba(26, 158, 90, .6); } 80%, 100% { box-shadow: 0 0 0 10px rgba(26, 158, 90, 0); } }
+@keyframes degrade { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes reflet { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) {
+  .kicker, .kicker span, .hero h1, .hero .lead, .hero .actions, .hero .terminal, .grad, .btn-shine::after { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .btn:hover, .link-card:hover { transform: none; }
+}
