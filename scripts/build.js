@@ -8,7 +8,7 @@ const OUT = path.join(ROOT, 'site');
 const SITE_URL = 'https://mintaservices.com/academy/';
 const WHATSAPP = '22377295259';
 const EMAIL = 'contact@mintaservices.com';
-const VERSION = '9';
+const VERSION = '10';
 // Prochaine promotion en direct : change ces lignes, puis lance « npm run build ».
 const PROMO = {
   debut: 'lundi 11 janvier 2027',
@@ -107,11 +107,13 @@ ${body}
 <footer class="foot">
   <div class="foot-in">
     <p class="foot-brand">${logo(prefix)}<span>Minta Academy, par Minta Services. Missira, Ségou, Mali.</span></p>
+    <a class="foot-minta" href="https://mintaservices.com"><span>Une initiative de</span><img src="/assets/images/logo-minta-horizontal.webp" alt="Minta Services, African Technology Solution" width="722" height="120" loading="lazy"></a>
     <p>Les supports de cours sont réservés aux élèves inscrits. © 2026 Minta Services.</p>
     <p><a href="${wa('Bonjour, j’ai une question sur Minta Academy.')}" target="_blank" rel="noopener">WhatsApp +223 77 29 52 59</a> <a href="mailto:${EMAIL}">${EMAIL}</a> <a href="https://ia.mintaservices.com" target="_blank" rel="noopener">Mande-IA</a> <a href="https://mintaservices.com" target="_blank" rel="noopener">mintaservices.com</a> <a href="${prefix}conditions.html">Conditions d’utilisation</a> <a href="${prefix}remboursement.html">Politique de remboursement</a></p>
   </div>
 </footer>
 <script src="${prefix}assets/app.js?v=${VERSION}" defer></script>
+<script src="/assets/js/mande-ia-bulle.js?v=1" defer></script>
 </body>
 </html>
 `;
@@ -121,10 +123,11 @@ function home() {
   const body = `
 <section class="hero">
   <div class="hero-text">
-    <h1>Apprends la tech et l'anglais avec un formateur, en direct.</h1>
+    <p class="kicker"><span aria-hidden="true"></span>Prochaine promotion : ${PROMO.debut}</p>
+    <h1>Apprends la tech et l'anglais avec un formateur, <span class="grad">en direct</span>.</h1>
     <p class="lead">Minta Academy propose des <strong>formations payantes en direct</strong> sur Google Meet, depuis Ségou, pour tout le Mali : la formation tech, du nom de domaine jusqu'à l'intelligence artificielle sans internet, et le cours d'anglais parlé Practical English.</p>
     <div class="actions">
-      <a class="btn btn-gold" href="bamako.html">La formation tech en direct</a>
+      <a class="btn btn-gold btn-shine" href="bamako.html">La formation tech en direct</a>
       <a class="btn btn-line" href="anglais.html">Practical English</a>
       <a class="btn btn-line" href="entreprises.html">Installer Mande-IA dans mon entreprise</a>
     </div>
@@ -185,7 +188,7 @@ ${promoVideo()}
   <div class="ensemble-grid">
     <a class="link-card" href="${wa('Bonjour Minta Academy, j’ai une question sur vos formations.')}" target="_blank" rel="noopener"><strong>Pose ta question sur WhatsApp</strong><span>Programme, prix, inscription : écris-nous au +223 77 29 52 59.</span></a>
     <a class="link-card" href="mailto:${EMAIL}"><strong>Écris-nous par e-mail</strong><span>${EMAIL}</span></a>
-    <a class="link-card" href="https://ia.mintaservices.com" target="_blank" rel="noopener"><strong>Demande à Mande-IA</strong><span>L'assistant en ligne répond en bambara, en français et en anglais.</span></a>
+    <a class="link-card" href="https://ia.mintaservices.com" target="_blank" rel="noopener" data-mande-ia=""><strong>Demande à Mande-IA</strong><span>L'assistant en ligne répond en bambara, en français et en anglais.</span></a>
   </div>
 </section>`;
   return page({ title: 'Minta Academy : formations tech et anglais en direct, depuis Ségou', description: 'Formations payantes en direct sur Google Meet, depuis Ségou, pour tout le Mali : formation tech (domaine, serveur, aaPanel, Node.js, IA locale) et Practical English.', body, current: 'cours' });

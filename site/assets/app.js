@@ -95,3 +95,18 @@
     document.querySelectorAll('.t-line').forEach((line) => line.classList.add('is-on'));
   }
 })();
+
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const groupes = new Map();
+  document.querySelectorAll('.pro, .ollama-in, .ensemble h2, .link-card, .ent-head, .prose > h2, .prose > .table, .inscription, .facts li').forEach((el) => {
+    const rang = groupes.get(el.parentElement) || 0;
+    groupes.set(el.parentElement, rang + 1);
+    el.style.setProperty('--d', `${Math.min(rang, 5) * 0.08}s`);
+    el.classList.add('reveal');
+  });
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+})();
