@@ -57,8 +57,8 @@ const TECH = {
   ],
   etapes: [
     ['Tu te pré-inscris', 'Avec le formulaire en bas de cette page. Il ne t\'engage à rien.'],
-    ['Nous t\'écrivons sur WhatsApp', 'Pour répondre à tes questions et confirmer ta place.'],
-    ['Tu paies par Mobile Money', 'Orange Money, Moov Money ou Wave, sur le numéro marchand envoyé par notre WhatsApp officiel. Tu reçois un reçu.'],
+    ['Nous t\'écrivons sur WhatsApp', 'Pour répondre à tes questions et vérifier qu\'il reste de la place.'],
+    ['Tu paies par Mobile Money', 'Orange Money, Moov Money ou Wave, sur le numéro marchand envoyé par notre WhatsApp officiel. Ta place est réservée quand le paiement est vérifié, et tu reçois un reçu.'],
     ['Tu reçois le lien Google Meet', 'Avant chaque séance, avec ton manuel de l\'élève.'],
   ],
   faq: [
