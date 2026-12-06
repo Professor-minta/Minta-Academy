@@ -8,17 +8,23 @@ const OUT = path.join(ROOT, 'site');
 const SITE_URL = 'https://mintaservices.com/academy/';
 const WHATSAPP = '22377295259';
 const EMAIL = 'contact@mintaservices.com';
-const VERSION = '10';
-// Prochaine promotion en direct : change ces lignes, puis lance « npm run build ».
-const PROMO = {
-  debut: 'lundi 11 janvier 2027',
-  fin: 'jeudi 28 janvier 2027',
-  horaire: 'du lundi au jeudi, de 18 h à 20 h',
-  prix: '75 000 FCFA',
-  prixEtudiant: '50 000 FCFA',
-};
+const VERSION = '11';
+const C = require('./contenu');
 
-const ANGLAIS = { debut: 'mercredi 9 décembre 2026', fin: 'dimanche 7 mars 2027', prix: '15 000 FCFA' };
+const jour = (iso, opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('fr-FR', { ...opts, timeZone: 'UTC' });
+const plusJours = (iso, n) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const sansJour = (texte) => texte.replace(/^\S+ /, '');
+
+const seancesISO = [0, 1, 2].flatMap((w) => [0, 1, 2, 3].map((d) => plusJours(C.PROMO.debut, w * 7 + d)));
+const PROMO = {
+  ...C.PROMO,
+  debutISO: C.PROMO.debut,
+  debut: jour(C.PROMO.debut),
+  fin: jour(seancesISO[11]),
+  finInscriptions: jour(C.PROMO.finInscriptions),
+  finInscriptionsISO: C.PROMO.finInscriptions,
+};
+const ANGLAIS = { ...C.ANGLAIS, debutISO: C.ANGLAIS.debut, debut: jour(C.ANGLAIS.debut), fin: jour(C.ANGLAIS.fin) };
 
 const escape = (text) => String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const slugify = (text) => String(text).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -194,131 +200,210 @@ ${promoVideo()}
   return page({ title: 'Minta Academy : formations tech et anglais en direct, depuis Ségou', description: 'Formations payantes en direct sur Google Meet, depuis Ségou, pour tout le Mali : formation tech (domaine, serveur, aaPanel, Node.js, IA locale) et Practical English.', body, current: 'cours' });
 }
 
-function entreprises() {
-  const { data, body } = frontMatter(fs.readFileSync(path.join(ROOT, 'pages', 'entreprises.md'), 'utf8'));
-  const html = markdown().render(body);
-  const message = 'Bonjour, je souhaite installer Mande-IA dans ma structure. Nous sommes ___ personnes.';
-  const content = `
-<div class="ent">
-  <header class="ent-head">
-    <h1>${escape(data.titre)}</h1>
-    <div class="actions">
-      <a class="btn btn-gold" href="${wa(message)}" target="_blank" rel="noopener">Demander un devis sur WhatsApp</a>
-      <a class="btn btn-line" href="mailto:${EMAIL}?subject=${encodeURIComponent('Pack Mande-IA entreprise')}">Écrire à ${EMAIL}</a>
+const tete = (sur, titre, texte = '', id = '') => `<div class="v-head">${sur ? `<p class="v-eyebrow">${sur}</p>` : ''}<h2${id ? ` id="${id}"` : ''}>${titre}</h2>${texte ? `<p>${texte}</p>` : ''}</div>`;
+
+const chiffres = (liste) => `<ul class="v-stats" aria-label="En chiffres">${liste.map(([n, t]) => `<li><strong>${escape(n)}</strong><span>${escape(t)}</span></li>`).join('')}</ul>`;
+
+const carteInfos = (titre, lignes, pied = '') => `<aside class="v-card-info" aria-label="${escape(titre)}">
+  <p class="v-card-title"><span class="dot" aria-hidden="true"></span>${escape(titre)}</p>
+  <dl>${lignes.map(([k, v]) => `<div><dt>${escape(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
+  ${pied}
+</aside>`;
+
+const vHero = ({ sur, accroche, intro, actions, carte }) => `<section class="v-hero">
+  <div class="v-hero-in">
+    <div class="v-hero-text">
+      <p class="kicker"><span aria-hidden="true"></span>${sur}</p>
+      <h1>${accroche}</h1>
+      <p class="lead">${intro}</p>
+      <div class="actions">${actions}</div>
     </div>
-  </header>
-  <div class="prose prose-ent">
-${html}
+    ${carte}
   </div>
-  <section class="ent-cta">
-    <h2>Parlons de votre projet</h2>
-    <p>Dites-nous combien de personnes utiliseront Mande-IA et ce que vous voulez lui confier.</p>
-    <a class="btn btn-gold" href="${wa(message)}" target="_blank" rel="noopener">Demander un devis sur WhatsApp</a>
-  </section>
+</section>`;
+
+const faq = (liste) => `<section class="v-sec" aria-labelledby="faq-titre">
+  ${tete('Questions fréquentes', 'Tu te demandes peut-être…', '', 'faq-titre')}
+  <div class="v-faq">${liste.map(([q, r]) => `<details><summary>${escape(q)}</summary><p>${escape(r)}</p></details>`).join('')}</div>
+</section>`;
+
+const etapes = (liste) => `<ol class="v-steps">${liste.map(([t, d], i) => `<li><span class="v-step-n">${i + 1}</span><strong>${escape(t)}</strong><span>${escape(d)}</span></li>`).join('')}</ol>`;
+
+const remplace = (texte, vals) => texte.replace(/\{(\w+)\}/g, (_, k) => vals[k] ?? '');
+
+const formulaire = ({ intro, champs }) => `<section class="inscription v-inscription" id="inscription" aria-labelledby="inscription-titre">
+  <div>
+    <p class="v-eyebrow">Pré-inscription</p>
+    <h2 id="inscription-titre">Réserve ta place</h2>
+    <p>Sans engagement. Le formulaire prépare un message WhatsApp : tu n'as plus qu'à l'envoyer.</p>
+  </div>
+  <form class="form" data-inscription="${WHATSAPP}"${intro ? ` data-intro="${escape(intro)}"` : ''}>
+    <label>Nom et prénom<input name="nom" required autocomplete="name"></label>
+    <label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+223 …"></label>
+    ${champs}
+    <label>Ton quartier ou ta ville <small>(facultatif)</small><input name="quartier" autocomplete="address-level2"></label>
+    <button class="btn btn-gold" type="submit">Envoyer ma pré-inscription sur WhatsApp</button>
+    <p class="form-note">Rien n'est enregistré sur le site : tes informations partent seulement dans le message WhatsApp que tu envoies. Sans WhatsApp, écris à <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+  </form>
+</section>`;
+
+const select = (nom, label, options, requis = false) => `<label>${label}<select name="${nom}"${requis ? ' required' : ''}>${options.map((o) => `<option>${escape(o)}</option>`).join('')}</select></label>`;
+
+function entreprises() {
+  const E = C.ENT;
+  const message = 'Bonjour, je souhaite installer Mande-IA dans ma structure. Nous sommes ___ personnes.';
+  const devis = `<a class="btn btn-gold btn-shine" href="${wa(message)}" target="_blank" rel="noopener">Demander un devis sur WhatsApp</a>`;
+  const body = `
+${vHero({
+    sur: 'Pack Mande-IA pour entreprises, écoles et administrations',
+    accroche: E.accroche,
+    intro: escape(E.intro),
+    actions: `${devis}<a class="btn btn-ghost" href="mailto:${EMAIL}?subject=${encodeURIComponent('Pack Mande-IA entreprise')}">Écrire à ${EMAIL}</a>`,
+    carte: `<figure class="terminal v-term" aria-label="Exemple : Mande-IA qui répond dans les locaux d'une entreprise, sans internet">
+    <div class="term-bar"><i></i><i></i><i></i><span>Mande-IA · réseau interne</span></div>
+    <pre class="term"><span class="t-ai">Employé&gt;</span> Quelle est la procédure pour un congé ?
+<span class="t-answer">D'après le règlement intérieur (article 12), la demande se fait par écrit au moins 15 jours avant, auprès de votre responsable direct…</span></pre>
+    <figcaption><span class="dot" aria-hidden="true"></span>Réponse tirée de vos documents, sans connexion</figcaption>
+  </figure>`,
+  })}
+<div class="v-wrap">
+${chiffres(E.chiffres)}
+<section class="v-sec" aria-labelledby="pack-titre">
+  ${tete('Ce que comprend le pack', 'Tout est installé, réglé et expliqué', 'C\'est l\'installation que Minta Academy enseigne dans la formation tech, faite pour vous par l\'équipe de Minta Services.', 'pack-titre')}
+  <div class="v-grid v-grid-3">${E.pack.map(([t, d], i) => `<article class="v-tile"><span class="v-tile-n">${String(i + 1).padStart(2, '0')}</span><h3>${escape(t)}</h3><p>${escape(d)}</p></article>`).join('')}</div>
+</section>
+<section class="v-sec" aria-labelledby="pourqui-titre">
+  ${tete('Pour qui', 'Pensé pour les structures du Mali', '', 'pourqui-titre')}
+  <div class="v-grid v-grid-4">${E.pourQui.map(([t, d]) => `<article class="v-tile v-tile-soft"><h3>${escape(t)}</h3><p>${escape(d)}</p></article>`).join('')}</div>
+</section>
+<section class="v-sec" aria-labelledby="etapes-titre">
+  ${tete('Comment ça se passe', 'Cinq étapes, sans surprise', '', 'etapes-titre')}
+  ${etapes(E.etapes)}
+</section>
+<section class="v-band" aria-labelledby="donnees-titre">
+  <div><p class="v-eyebrow">Vos données</p><h2 id="donnees-titre">Rien ne quitte vos locaux.</h2><p>${escape(E.donnees)}</p></div>
+  <ul class="v-checks"><li>Fonctionne sans internet</li><li>Aucun envoi vers un service étranger</li><li>Comptes et droits gérés par vous</li></ul>
+</section>
+<section class="v-sec v-duo" aria-label="Matériel et prix">
+  <article class="v-tile v-tile-soft"><h3>Le matériel</h3><p>${escape(E.materiel)}</p></article>
+  <article class="v-tile v-tile-soft"><h3>Le prix</h3><p>${escape(E.prix)}</p></article>
+</section>
+<section class="v-cta" aria-labelledby="cta-titre">
+  <h2 id="cta-titre">Parlons de votre projet</h2>
+  <p>Dites-nous combien de personnes utiliseront Mande-IA et ce que vous voulez lui confier. Nous répondons sur WhatsApp.</p>
+  <div class="actions">${devis}</div>
+</section>
 </div>`;
-  return page({ title: 'Pack Mande-IA entreprise : IA locale sans internet, Minta Academy', description: data.description, body: content, current: 'entreprises' });
+  return page({ title: 'Pack Mande-IA entreprise : IA locale sans internet, Minta Academy', description: E.description, body, current: 'entreprises' });
 }
 
 function bamako() {
-  const { data, body } = frontMatter(fs.readFileSync(path.join(ROOT, 'pages', 'bamako.md'), 'utf8'));
-  const html = markdown().render(body);
+  const T = C.TECH;
   const question = 'Bonjour, j’ai une question sur la formation Minta Academy en direct.';
-  const content = `
-<div class="ent">
-  <header class="ent-head">
-    <h1>${escape(data.titre)}</h1>
-    <ul class="facts">
-      <li>Début : ${PROMO.debut}</li>
-      <li>12 séances en direct, le soir</li>
-      <li>En ligne, depuis Ségou</li>
-      <li>15 places</li>
-      <li>${PROMO.prix}, étudiants ${PROMO.prixEtudiant}</li>
-    </ul>
-    <div class="actions">
-      <a class="btn btn-gold" href="#inscription">Me pré-inscrire</a>
-      <a class="btn btn-line" href="${wa(question)}" target="_blank" rel="noopener">Poser une question sur WhatsApp</a>
-    </div>
-  </header>
-${promoVideo()}
-  <div class="prose prose-ent">
-${html}
-  </div>
-  <section class="inscription" id="inscription" aria-labelledby="inscription-titre">
-    <h2 id="inscription-titre">Pré-inscription</h2>
-    <p>Sans engagement. Le formulaire prépare un message WhatsApp : tu n'as plus qu'à l'envoyer.</p>
-    <form class="form" data-inscription="${WHATSAPP}">
-      <label>Nom et prénom<input name="nom" required autocomplete="name"></label>
-      <label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+223 …"></label>
-      <label>Formule<select name="formule" required>
-        <option>Formation complète (75 000 FCFA)</option>
-        <option>Formation complète, étudiant (50 000 FCFA)</option>
-        <option>Atelier d'un sujet (15 000 FCFA)</option>
-        <option>Formation en entreprise (sur devis)</option>
-      </select></label>
-      <label>Tes disponibilités<select name="dispo">
-        <option>Promotion du ${PROMO.debut}, le soir</option>
-        <option>Une prochaine promotion, le soir</option>
-        <option>Une prochaine promotion, le samedi</option>
-      </select></label>
-      <label>As-tu un ordinateur ?<select name="pc">
-        <option>Oui</option>
-        <option>Non</option>
-      </select></label>
-      <label>Ton domaine et ton serveur <small>(non compris dans le prix)</small><select name="comptes">
-        <option>Je les crée pendant la formation</option>
-        <option>Je note, je les crée plus tard</option>
-        <option>Je ne sais pas encore</option>
-      </select></label>
-      <label>Ton quartier ou ta ville <small>(facultatif)</small><input name="quartier" autocomplete="address-level2"></label>
-      <button class="btn btn-gold" type="submit">Envoyer ma pré-inscription sur WhatsApp</button>
-      <p class="form-note">Rien n'est enregistré sur le site : tes informations partent seulement dans le message WhatsApp que tu envoies. Sans WhatsApp, écris à <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
-    </form>
-  </section>
+  const court = (iso) => jour(iso, { day: 'numeric', month: 'long', year: 'numeric' });
+  const description = remplace(T.description, { debutCourt: jour(PROMO.debutISO, { day: 'numeric', month: 'long' }), finCourt: court(seancesISO[11]) });
+  const semaines = [0, 1, 2].map((w) => `<div class="v-week"><p class="v-week-name">Semaine ${w + 1}</p><ol>${[0, 1, 2, 3].map((d) => {
+    const n = w * 4 + d;
+    const iso = seancesISO[n];
+    return `<li${n === 11 ? ' class="is-final"' : ''}><time datetime="${iso}"><span>${escape(jour(iso, { weekday: 'short' }))}</span><strong>${escape(jour(iso, { day: 'numeric' }))}</strong><span>${escape(jour(iso, { month: 'short' }))}</span></time><p><b>Séance ${n + 1}</b>${escape(T.seances[n][0])}</p></li>`;
+  }).join('')}</ol></div>`).join('');
+  const body = `
+${vHero({
+    sur: `Prochaine promotion : ${PROMO.debut}`,
+    accroche: T.accroche,
+    intro: escape(T.intro),
+    actions: `<a class="btn btn-gold btn-shine" href="#inscription">Me pré-inscrire</a><a class="btn btn-ghost" href="${wa(question)}" target="_blank" rel="noopener">Poser une question sur WhatsApp</a>`,
+    carte: carteInfos('Promotion de janvier', [
+      ['Début', escape(PROMO.debut)],
+      ['Fin', `${escape(PROMO.fin)}, avec les projets`],
+      ['Horaire', escape(PROMO.horaire)],
+      ['Lieu', 'En direct sur Google Meet, depuis Ségou'],
+      ['Prix', `<b>${PROMO.prix}</b> · étudiants ${PROMO.prixEtudiant}`],
+    ], `<p class="v-countdown" data-deadline="${PROMO.finInscriptionsISO}">Inscriptions jusqu'au ${escape(PROMO.finInscriptions)}, ou dès que les ${PROMO.places} places sont prises.</p>`),
+  })}
+<div class="v-wrap">
+${chiffres(T.chiffres)}
+<section class="v-sec" aria-labelledby="programme-titre">
+  ${tete('Le programme', '12 séances, du compte Gmail à ton projet final', 'Chaque élève reçoit un manuel avec une page par séance et les supports de cours.', 'programme-titre')}
+  <ol class="v-grid v-grid-3 v-sessions">${T.seances.map(([t, d, tag], i) => `<li class="v-tile${tag === 'Nouveau' ? ' is-new' : ''}"><div class="v-tile-top"><span class="v-tile-n">${String(i + 1).padStart(2, '0')}</span><span class="v-tag">${escape(tag)}</span></div><h3>${escape(t)}</h3><p>${escape(d)}</p></li>`).join('')}</ol>
+</section>
+<section class="v-sec" aria-labelledby="calendrier-titre">
+  ${tete('Le calendrier', `Du ${escape(PROMO.debut)} au ${escape(PROMO.fin)}`, `Quatre soirs par semaine, ${escape(PROMO.horaire.replace(/^du lundi au jeudi, /, ''))}, pendant trois semaines.`, 'calendrier-titre')}
+  <div class="v-cal">${semaines}</div>
+</section>
+<section class="v-band" aria-labelledby="acquis-titre">
+  <div><p class="v-eyebrow">À la fin</p><h2 id="acquis-titre">Tu repars avec des choses qui tournent vraiment.</h2><p>Pas seulement des notes : des comptes, des services et du code à ton nom.</p></div>
+  <ul class="v-checks v-checks-2">${T.acquis.map(([t, d]) => `<li><b>${escape(t)}</b> ${escape(d)}</li>`).join('')}</ul>
+</section>
+<section class="v-sec" aria-labelledby="formules-titre">
+  ${tete('Les formules', 'Un prix clair, payé une fois', 'Le domaine et le serveur ne sont pas compris : tu les crées et les paies toi-même, à ton nom, si tu le souhaites.', 'formules-titre')}
+  <div class="v-grid v-grid-4 v-prices">${T.formules.map((f) => `<article class="v-price${f.vedette ? ' is-star' : ''}">${f.vedette ? '<span class="v-ribbon">Le plus choisi</span>' : ''}<h3>${escape(f.nom)}</h3><p class="v-amount"><strong>${escape(f.prix)}</strong> ${escape(f.unite)}</p><p class="v-price-detail">${escape(f.detail)}</p><ul>${f.points.map((p) => `<li>${escape(p)}</li>`).join('')}</ul></article>`).join('')}</div>
+</section>
+<section class="v-sec" aria-labelledby="etapes-titre">
+  ${tete('Comment ça se passe', 'De la pré-inscription à la première séance', '', 'etapes-titre')}
+  ${etapes(T.etapes)}
+</section>
+${faq(T.faq)}
+${formulaire({
+    champs: [
+      select('formule', 'Formule', T.formules.map((f) => f.option), true),
+      select('dispo', 'Tes disponibilités', [`Promotion du ${PROMO.debut}, le soir`, 'Une prochaine promotion, le soir', 'Une prochaine promotion, le samedi']),
+      select('pc', 'As-tu un ordinateur ?', ['Oui', 'Non']),
+      select('comptes', 'Ton domaine et ton serveur <small>(non compris dans le prix)</small>', ['Je les crée pendant la formation', 'Je note, je les crée plus tard', 'Je ne sais pas encore']),
+    ].join('\n    '),
+  })}
 </div>`;
-  return page({ title: `Formation Minta Academy en direct : début le ${PROMO.debut.replace(/^\S+ /, '')}, 15 places`, description: data.description, body: content, current: 'bamako' });
+  return page({ title: `Formation Minta Academy en direct : début le ${sansJour(PROMO.debut)}, ${PROMO.places} places`, description, body, current: 'bamako' });
 }
 
 function anglais() {
-  const { data, body } = frontMatter(fs.readFileSync(path.join(ROOT, 'pages', 'anglais.md'), 'utf8'));
-  const html = markdown().render(body);
+  const A = C.EN;
   const question = 'Bonjour, j’ai une question sur le cours Practical English.';
-  const content = `
-<div class="ent">
-  <header class="ent-head">
-    <h1>${escape(data.titre)}</h1>
-    <ul class="facts">
-      <li>Début : ${ANGLAIS.debut}</li>
-      <li>3 mois, 36 leçons</li>
-      <li>Google Meet le samedi et le dimanche, 10 h</li>
-      <li>20 places par groupe</li>
-      <li>${ANGLAIS.prix} par mois, sans frais d'inscription</li>
-    </ul>
-    <div class="actions">
-      <a class="btn btn-gold" href="#inscription">Me pré-inscrire</a>
-      <a class="btn btn-line" href="${wa(question)}" target="_blank" rel="noopener">Poser une question sur WhatsApp</a>
-    </div>
-  </header>
-  <div class="prose prose-ent">
-${html}
-  </div>
-  <section class="inscription" id="inscription" aria-labelledby="inscription-titre">
-    <h2 id="inscription-titre">Pré-inscription</h2>
-    <p>Sans engagement. Le formulaire prépare un message WhatsApp : tu n'as plus qu'à l'envoyer.</p>
-    <form class="form" data-inscription="${WHATSAPP}" data-intro="Bonjour Minta Academy, je souhaite me pré-inscrire au cours Practical English.">
-      <label>Nom et prénom<input name="nom" required autocomplete="name"></label>
-      <label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+223 …"></label>
-      <label>Ton niveau en anglais<select name="niveau" required>
-        <option>Je comprends un peu, mais je parle peu</option>
-        <option>Je parle un peu, avec des fautes</option>
-        <option>Je parle assez bien, je veux être plus à l'aise</option>
-      </select></label>
-      <label>Ton quartier ou ta ville <small>(facultatif)</small><input name="quartier" autocomplete="address-level2"></label>
-      <button class="btn btn-gold" type="submit">Envoyer ma pré-inscription sur WhatsApp</button>
-      <p class="form-note">Rien n'est enregistré sur le site : tes informations partent seulement dans le message WhatsApp que tu envoies. Sans WhatsApp, écris à <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
-    </form>
-  </section>
+  const description = remplace(A.description, { debutCourt: sansJour(ANGLAIS.debut) });
+  const pause = ANGLAIS.pause ? ` Pause des fêtes du ${jour(ANGLAIS.pause.du, { day: 'numeric', month: 'long' })} au ${jour(ANGLAIS.pause.au, { day: 'numeric', month: 'long' })}.` : '';
+  const body = `
+${vHero({
+    sur: `Prochain groupe : ${ANGLAIS.debut}`,
+    accroche: A.accroche,
+    intro: escape(A.intro),
+    actions: `<a class="btn btn-gold btn-shine" href="#inscription">Me pré-inscrire</a><a class="btn btn-ghost" href="${wa(question)}" target="_blank" rel="noopener">Poser une question sur WhatsApp</a>`,
+    carte: carteInfos('Prochain groupe', [
+      ['Début', escape(ANGLAIS.debut)],
+      ['Fin', escape(ANGLAIS.fin)],
+      ['En direct', 'Google Meet, samedi et dimanche à 10 h'],
+      ['Chaque jour', 'Leçon et défis sur WhatsApp'],
+      ['Prix', `<b>${ANGLAIS.prix}</b> par mois, sans frais d'inscription`],
+    ], `<p class="v-countdown">${ANGLAIS.places} places par groupe, attribuées dans l'ordre des paiements.${escape(pause)}</p>`),
+  })}
+<div class="v-wrap">
+${chiffres(A.chiffres)}
+<section class="v-sec" aria-labelledby="semaine-titre">
+  ${tete('Ta semaine', 'Un rythme simple, qui tient sur un téléphone', '', 'semaine-titre')}
+  <div class="v-grid v-grid-4">${A.semaine.map(([j, o, d]) => `<article class="v-tile v-tile-soft"><p class="v-day">${escape(j)}</p><span class="v-tag">${escape(o)}</span><p>${escape(d)}</p></article>`).join('')}</div>
+</section>
+<section class="v-sec" aria-labelledby="mois-titre">
+  ${tete('Ce que tu sauras faire', 'Trois mois, trois paliers', '', 'mois-titre')}
+  <div class="v-grid v-grid-3">${A.mois.map(([m, t, d]) => `<article class="v-tile"><div class="v-tile-top"><span class="v-tile-n">${escape(m)}</span></div><h3>${escape(t)}</h3><p>${escape(d)}</p></article>`).join('')}</div>
+</section>
+<section class="v-sec" aria-labelledby="programme-titre">
+  ${tete('Le programme', '12 semaines de thèmes concrets', '', 'programme-titre')}
+  <ol class="v-weeks">${A.programme.map((t, i) => { const [titre, reste] = t.split(' : '); return `<li><span>Semaine ${i + 1}</span><strong>${escape(titre)}</strong><em>${escape(reste || '')}</em></li>`; }).join('')}</ol>
+</section>
+<section class="v-band" aria-labelledby="formateur-titre">
+  <div><p class="v-eyebrow">Ton formateur</p><h2 id="formateur-titre">Le Professeur Issa Minta</h2><p>${escape(A.formateur)}</p></div>
+  <div class="v-band-side"><p class="v-eyebrow">Pour qui</p><p>${escape(A.pourQui)}</p></div>
+</section>
+<section class="v-sec v-duo" aria-labelledby="prix-titre">
+  <article class="v-price is-star"><h3 id="prix-titre">Cours complet, 3 mois</h3><p class="v-amount"><strong>${escape(ANGLAIS.prix.replace(' FCFA', ''))}</strong> FCFA / mois</p><p class="v-price-detail">Soit ${escape(ANGLAIS.total)} au total. Aucun frais d'inscription.</p><ul><li>36 leçons en direct et sur WhatsApp</li><li>Paiement mois par mois, sans prélèvement automatique</li><li>Orange Money, Moov Money ou Wave</li><li>Attestation de participation</li></ul></article>
+  <article class="v-tile v-tile-soft"><h3>Ce qu'il te faut</h3><ul class="v-list">${A.materiel.map((m) => `<li>${escape(m)}</li>`).join('')}</ul><p class="v-note">Paie seulement sur un numéro envoyé par le WhatsApp officiel +223 77 29 52 59 : nous ne demandons jamais ton code secret.</p></article>
+</section>
+${faq(A.faq)}
+${formulaire({
+    intro: 'Bonjour Minta Academy, je souhaite me pré-inscrire au cours Practical English.',
+    champs: select('niveau', 'Ton niveau en anglais', ['Je comprends un peu, mais je parle peu', 'Je parle un peu, avec des fautes', 'Je parle assez bien, je veux être plus à l\'aise'], true),
+  })}
 </div>`;
-  return page({ title: 'Practical English : parler anglais avec confiance en 3 mois, Minta Academy', description: data.description, body: content, current: 'anglais' });
+  return page({ title: 'Practical English : parler anglais avec confiance en 3 mois, Minta Academy', description, body, current: 'anglais' });
 }
 
 function legalPage(file) {

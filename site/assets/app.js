@@ -99,7 +99,7 @@
 (() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const groupes = new Map();
-  document.querySelectorAll('.pro, .ollama-in, .ensemble h2, .link-card, .ent-head, .prose > h2, .prose > .table, .inscription, .facts li').forEach((el) => {
+  document.querySelectorAll('.pro, .ollama-in, .ensemble h2, .link-card, .ent-head, .prose > h2, .prose > .table, .inscription, .facts li, .v-head, .v-tile, .v-price, .v-steps li, .v-week, .v-band, .v-cta, .v-faq details, .v-weeks li').forEach((el) => {
     const rang = groupes.get(el.parentElement) || 0;
     groupes.set(el.parentElement, rang + 1);
     el.style.setProperty('--d', `${Math.min(rang, 5) * 0.08}s`);
@@ -110,3 +110,14 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 })();
+
+(() => {
+  const el = document.querySelector('.v-countdown[data-deadline]');
+  if (!el) return;
+  const fin = new Date(`${el.dataset.deadline}T23:59:59Z`);
+  const jours = Math.ceil((fin - Date.now()) / 86400000);
+  if (jours < 0) { el.innerHTML = '<strong>Inscriptions closes</strong> pour cette promotion. Pré-inscris-toi pour la prochaine.'; return; }
+  const reste = jours <= 1 ? 'Dernier jour' : `Plus que ${jours} jours`;
+  el.innerHTML = `<strong>${reste}</strong> pour t'inscrire. ${el.textContent}`;
+})();
+
