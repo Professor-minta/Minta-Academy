@@ -115,9 +115,10 @@
   const el = document.querySelector('.v-countdown[data-deadline]');
   if (!el) return;
   const fin = new Date(`${el.dataset.deadline}T23:59:59Z`);
-  const jours = Math.ceil((fin - Date.now()) / 86400000);
-  if (jours < 0) { el.innerHTML = '<strong>Inscriptions closes</strong> pour cette promotion. Pré-inscris-toi pour la prochaine.'; return; }
-  const reste = jours <= 1 ? 'Dernier jour' : `Plus que ${jours} jours`;
-  el.innerHTML = `<strong>${reste}</strong> pour t'inscrire. ${el.textContent}`;
+  const reste = fin - Date.now();
+  const jours = Math.ceil(reste / 86400000);
+  if (reste < 0) { el.innerHTML = '<strong>Inscriptions closes</strong> pour cette promotion. Pré-inscris-toi pour la prochaine.'; return; }
+  const texte = jours <= 1 ? 'Dernier jour' : `Plus que ${jours} jours`;
+  el.innerHTML = `<strong>${texte}</strong> pour t'inscrire. ${el.textContent}`;
 })();
 
