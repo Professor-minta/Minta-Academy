@@ -12,7 +12,7 @@ Les supports de cours ne sont pas publics : ne les copie pas et ne les partage p
 | Formation | Format | Prix |
 |---|---|---|
 | Formation tech | 12 séances sur Google Meet, du lundi 11 au jeudi 28 janvier 2027, du lundi au jeudi de 18 h à 20 h (nouveau module : Claude, MCP et Claude Code) | 75 000 FCFA (50 000 FCFA pour les étudiants), 15 places |
-| Practical English | 3 mois, Google Meet le samedi et le dimanche à 10 h, leçon du mercredi sur WhatsApp | 15 000 FCFA par mois |
+| Practical English | 3 mois, du samedi 9 janvier au dimanche 28 mars 2027, Google Meet le samedi et le dimanche à 10 h, leçon du mercredi sur WhatsApp | 15 000 FCFA par mois |
 
 Le domaine et le serveur ne sont pas compris : le formateur montre chaque inscription et chaque paiement à l'écran, et l'élève qui le souhaite crée et paie lui-même les siens.
 
@@ -43,7 +43,7 @@ Pour découvrir Minta Services avant de s'inscrire : les vidéos gratuites sur W
 
 ## Changer les dates ou les prix
 
-`PROMO` et `ANGLAIS` en haut de `scripts/build.js`, puis `pages/bamako.md` et `pages/anglais.md`, puis `npm run build`. Le site généré ne contient pas les supports de cours.
+Tout le texte des pages Formation tech, Practical English et Entreprises est dans `scripts/contenu.js`. Pour changer une date, modifie seulement les dates au format AAAA-MM-JJ de `PROMO` et `ANGLAIS` (la fin de la formation tech et le calendrier des 12 séances se calculent tout seuls), puis lance `npm run build`. Le site généré ne contient pas les supports de cours.
 
 ## Pour les entreprises
 
