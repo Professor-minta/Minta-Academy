@@ -58,7 +58,7 @@
     const data = new FormData(inscription);
     const value = (name) => String(data.get(name) || '').trim();
     const lines = [
-      inscription.dataset.intro || 'Bonjour Minta Academy, je souhaite me pré-inscrire à la formation en direct (Google Meet, depuis Ségou).',
+      inscription.dataset.intro || 'Bonjour Minta Academy, je souhaite me pré-inscrire à la formation tech en direct (Google Meet).',
       '',
       `Nom : ${value('nom')}`,
       `WhatsApp : ${value('tel')}`
@@ -99,7 +99,7 @@
 (() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const groupes = new Map();
-  document.querySelectorAll('.pro, .ollama-in, .ensemble h2, .link-card, .ent-head, .prose > h2, .prose > .table, .inscription, .facts li, .v-head, .v-tile, .v-price, .v-steps li, .v-week, .v-band, .v-cta, .v-faq details, .v-weeks li').forEach((el) => {
+  document.querySelectorAll('.pro, .ollama-in, .ph-facts li, .sign-img, .sign-in > div, .ensemble h2, .link-card, .ent-head, .prose > h2, .prose > .table, .inscription, .facts li, .v-head, .v-tile, .v-price, .v-steps li, .v-week, .v-band, .v-cta, .v-faq details, .v-weeks li').forEach((el) => {
     const rang = groupes.get(el.parentElement) || 0;
     groupes.set(el.parentElement, rang + 1);
     el.style.setProperty('--d', `${Math.min(rang, 5) * 0.08}s`);
@@ -122,3 +122,35 @@
   el.innerHTML = `<strong>${texte}</strong> pour t'inscrire. ${el.textContent}`;
 })();
 
+
+(() => {
+  const bar = document.querySelector('.scroll-bar');
+  const top = document.querySelector('.top');
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    if (top) top.classList.toggle('is-scrolled', scrollY > 8);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+(() => {
+  const hero = document.querySelector('.ph-hero');
+  if (!hero) return;
+  const imgs = [...hero.querySelectorAll('.ph-slides img')];
+  const bars = [...hero.querySelectorAll('.ph-bars i')];
+  imgs.forEach((img) => { if (img.dataset.src) { const load = () => { img.src = img.dataset.src; }; 'requestIdleCallback' in window ? requestIdleCallback(load) : setTimeout(load, 1500); } });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || imgs.length < 2) return;
+  let i = 0;
+  const show = (n) => {
+    bars.forEach((b, k) => { b.classList.remove('on'); b.classList.toggle('done', k < n); });
+    imgs[i].classList.remove('on');
+    i = n;
+    imgs[i].classList.add('on');
+    void bars[i].offsetWidth;
+    bars[i].classList.add('on');
+  };
+  let timer = setInterval(() => show((i + 1) % imgs.length), 6000);
+  bars.forEach((b, k) => b.addEventListener('click', () => { clearInterval(timer); show(k); timer = setInterval(() => show((i + 1) % imgs.length), 6000); }));
+})();
