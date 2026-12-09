@@ -20,8 +20,8 @@ const ANGLAIS = {
 };
 
 const TECH = {
-  titre: 'La formation Minta Academy en direct, depuis Ségou',
-  description: '12 séances en direct sur Google Meet, depuis Ségou, du {debutCourt} au {finCourt}, depuis chez toi partout au Mali, pour mettre en ligne ton site, ton serveur et ton IA locale, et faire travailler Claude sur ta machine. 75 000 FCFA, 15 places.',
+  titre: 'La formation tech Minta Academy en direct',
+  description: '12 séances en direct sur Google Meet, du {debutCourt} au {finCourt}, depuis chez toi partout au Mali, pour mettre en ligne ton site, ton serveur et ton IA locale, et faire travailler Claude sur ta machine. 75 000 FCFA, 15 places.',
   accroche: 'Mets en ligne ton site, ton serveur et <span class="grad">ton IA</span>, en 3 semaines.',
   intro: 'Une formation payante, en direct sur Google Meet : le formateur partage son écran, tu pratiques sur ton ordinateur et tu avances avec un petit groupe. Tu la suis de chez toi, où que tu sois au Mali.',
   chiffres: [['12', 'séances en direct'], ['24 h', 'de pratique guidée'], ['15', 'places seulement'], ['1 mois', 'de suivi WhatsApp']],
@@ -71,8 +71,8 @@ const TECH = {
 };
 
 const EN = {
-  titre: 'Practical English, avec le Professeur Issa Minta',
-  description: 'Cours d\'anglais parlé en ligne depuis Ségou, 3 mois, 36 leçons. Google Meet le samedi et le dimanche à 10 h, WhatsApp chaque jour. 15 000 FCFA par mois, sans frais d\'inscription. Début le {debutCourt}.',
+  titre: 'Practical English, Minta Academy',
+  description: 'Cours d\'anglais parlé en ligne, 3 mois, 36 leçons. Google Meet le samedi et le dimanche à 10 h, WhatsApp chaque jour. 15 000 FCFA par mois, sans frais d\'inscription. Début le {debutCourt}.',
   accroche: 'Parle anglais <span class="grad">avec confiance</span>, en 3 mois.',
   intro: 'Tu comprends l\'anglais, mais tu bloques quand il faut parler ? Ici, on ne récite pas des règles : on parle, chaque semaine, sur de vraies situations.',
   chiffres: [['36', 'leçons en 3 mois'], ['2', 'séances Meet par semaine'], ['5 min', 'de défi chaque jour'], ['20', 'places par groupe']],
@@ -101,7 +101,6 @@ const EN = {
     'Communication professionnelle : négocier, service client',
     'En situation réelle : entretien, pitch, bilan final',
   ],
-  formateur: 'Le Professeur Issa Minta a vécu plus de six ans en Afrique du Sud, où il a parlé anglais chaque jour, au travail comme dans la vie. Il continue lui-même à apprendre chaque jour, et enseigne l\'anglais qui sert vraiment : celui qu\'on parle.',
   pourQui: 'Pour les élèves, étudiants, enseignants, commerçants et travailleurs qui ont déjà des bases et veulent parler avec confiance. Avant l\'inscription, tu envoies un message vocal d\'une minute en anglais pour connaître ton niveau.',
   materiel: ['Un téléphone ou un ordinateur, avec WhatsApp et Google Meet', 'Des écouteurs avec micro', 'Assez de forfait internet pour une heure de vidéo, le samedi et le dimanche'],
   faq: [

@@ -205,6 +205,9 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.1; letter-spacing: -0.0
 .facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; padding: 0; list-style: none; }
 .facts li { padding: 8px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 700; font-size: 16px; }
 .pro-bamako > div { border-left-color: var(--leaf); }
+.pro-sobre { margin-block: clamp(32px, 5vw, 56px); padding-block: 20px; }
+.pro-sobre > div { border-left-color: var(--line, rgba(127, 127, 127, .35)); }
+.pro-sobre h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
 .inscription { max-width: 46rem; margin-top: 56px; padding: clamp(20px, 4vw, 32px); border-radius: 18px; background: var(--surface); border: 1px solid var(--line); scroll-margin-top: 84px; }
 .inscription h2 { font-size: 1.8rem; }
 .inscription > p { color: var(--mute); margin: 10px 0 22px; }

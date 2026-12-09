@@ -8,7 +8,7 @@ const OUT = path.join(ROOT, 'site');
 const SITE_URL = 'https://mintaservices.com/academy/';
 const WHATSAPP = '22377295259';
 const EMAIL = 'contact@mintaservices.com';
-const VERSION = '11';
+const VERSION = '12';
 const C = require('./contenu');
 
 const jour = (iso, opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('fr-FR', { ...opts, timeZone: 'UTC' });
@@ -71,7 +71,7 @@ function markdown() {
 const logo = (prefix = '') => `<img class="logo-mark" src="${prefix}assets/minta-academy-192.png" alt="" width="34" height="34">`;
 
 function page({ title, description, body, current, prefix = '' }) {
-  const nav = [['index.html', 'Accueil', 'cours'], ['bamako.html', 'Formation tech', 'bamako'], ['anglais.html', 'Anglais', 'anglais'], ['entreprises.html', 'Entreprises', 'entreprises']]
+  const nav = [['index.html', 'Accueil', 'cours'], ['bamako.html', 'Formation tech', 'bamako'], ['entreprises.html', 'Entreprises', 'entreprises']]
     .map(([href, label, key]) => `<a href="${prefix}${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return `<!doctype html>
 <html lang="fr">
@@ -89,7 +89,7 @@ function page({ title, description, body, current, prefix = '' }) {
 <meta property="og:image" content="${SITE_URL}assets/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo de Minta Academy : formations tech et anglais en direct">
+<meta property="og:image:alt" content="Logo de Minta Academy : formation tech en direct">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE_URL}assets/partage.jpg">
 <link rel="icon" href="${prefix}assets/minta-academy-192.png" type="image/png">
@@ -112,7 +112,7 @@ ${body}
 </main>
 <footer class="foot">
   <div class="foot-in">
-    <p class="foot-brand">${logo(prefix)}<span>Minta Academy, par Minta Services. Missira, Ségou, Mali.</span></p>
+    <p class="foot-brand">${logo(prefix)}<span>Minta Academy, par Minta Services, Mali.</span></p>
     <a class="foot-minta" href="https://mintaservices.com"><span>Une initiative de</span><img src="/assets/images/logo-minta-horizontal.webp" alt="Minta Services, African Technology Solution" width="722" height="120" loading="lazy"></a>
     <p>Les supports de cours sont réservés aux élèves inscrits. © 2026 Minta Services.</p>
     <p><a href="${wa('Bonjour, j’ai une question sur Minta Academy.')}" target="_blank" rel="noopener">WhatsApp +223 77 29 52 59</a> <a href="mailto:${EMAIL}">${EMAIL}</a> <a href="https://ia.mintaservices.com" target="_blank" rel="noopener">Mande-IA</a> <a href="https://mintaservices.com" target="_blank" rel="noopener">mintaservices.com</a> <a href="${prefix}conditions.html">Conditions d’utilisation</a> <a href="${prefix}remboursement.html">Politique de remboursement</a></p>
@@ -130,11 +130,10 @@ function home() {
 <section class="hero">
   <div class="hero-text">
     <p class="kicker"><span aria-hidden="true"></span>Prochaine promotion : ${PROMO.debut}</p>
-    <h1>Apprends la tech et l'anglais avec un formateur, <span class="grad">en direct</span>.</h1>
-    <p class="lead">Minta Academy propose des <strong>formations payantes en direct</strong> sur Google Meet, depuis Ségou, pour tout le Mali : la formation tech, du nom de domaine jusqu'à l'intelligence artificielle sans internet, et le cours d'anglais parlé Practical English.</p>
+    <h1>Apprends la tech avec un formateur, <span class="grad">en direct</span>.</h1>
+    <p class="lead">Minta Academy propose une <strong>formation tech payante en direct</strong> sur Google Meet, à suivre de chez toi partout au Mali : du nom de domaine et du serveur jusqu'à l'intelligence artificielle sans internet, avec un formateur et un petit groupe.</p>
     <div class="actions">
       <a class="btn btn-gold btn-shine" href="bamako.html">La formation tech en direct</a>
-      <a class="btn btn-line" href="anglais.html">Practical English</a>
       <a class="btn btn-line" href="entreprises.html">Installer Mande-IA dans mon entreprise</a>
     </div>
   </div>
@@ -149,28 +148,13 @@ function home() {
 
 <section class="pro pro-bamako" aria-labelledby="bamako-titre">
   <div>
-    <h2 id="bamako-titre">La formation tech en direct, depuis Ségou</h2>
+    <h2 id="bamako-titre">Formation tech et informatique, en direct</h2>
     <p>12 séances en direct sur Google Meet, avec un formateur et un groupe : Gmail et sécurité, payer en ligne, ton domaine, ton serveur et ton VPN, aaPanel, Node.js, GitHub, l'IA locale, <strong>nouveau : Claude, MCP et Claude Code</strong>, WhatsApp Business, l'OSINT éthique et ton projet final. <strong>Du ${PROMO.debut} au ${PROMO.fin}</strong>, ${PROMO.horaire}. ${PROMO.prix}, ${PROMO.prixEtudiant} pour les étudiants. 15 places.</p>
   </div>
   <a class="btn btn-gold" href="bamako.html">Voir le programme et se pré-inscrire</a>
 </section>
 
-<section class="pro pro-bamako" aria-labelledby="anglais-titre">
-  <div>
-    <h2 id="anglais-titre">Practical English, avec le Professeur</h2>
-    <p>Parler anglais avec confiance en 3 mois : Google Meet le samedi et le dimanche à 10 h, la leçon du mercredi et un défi chaque jour sur WhatsApp. ${ANGLAIS.prix} par mois, sans frais d'inscription. Début le ${ANGLAIS.debut}.</p>
-  </div>
-  <a class="btn btn-gold" href="anglais.html">Voir le programme et se pré-inscrire</a>
-</section>
 ${promoVideo()}
-
-<section class="pro" aria-labelledby="decouvrir-titre">
-  <div>
-    <h2 id="decouvrir-titre">Découvrir avant de s'inscrire</h2>
-    <p>Regarde nos vidéos gratuites sur WhatsApp et sur nos réseaux sociaux. Écris-nous pour rejoindre la communauté Minta Services : tu y verras les vidéos, puis tu choisiras si tu t'inscris.</p>
-  </div>
-  <a class="btn btn-gold" href="${wa('Bonjour, je souhaite rejoindre la communauté Minta Services pour voir les vidéos.')}" target="_blank" rel="noopener">Rejoindre la communauté</a>
-</section>
 
 <section class="ollama" aria-labelledby="ollama-titre">
   <div class="ollama-in">
@@ -179,6 +163,14 @@ ${promoVideo()}
     <div class="code code-hero"><pre><code>ollama run professor-minta/mande-ia.v3</code></pre><button class="copy" type="button">Copier</button></div>
     <p class="small">L'IA locale, Ollama et l'interface dans le navigateur sont expliqués pas à pas à la séance 9 de la formation tech.</p>
   </div>
+</section>
+
+<section class="pro pro-sobre" aria-labelledby="anglais-titre">
+  <div>
+    <h2 id="anglais-titre">Practical English</h2>
+    <p>Un cours d'anglais parlé de 3 mois, en direct sur Google Meet. ${ANGLAIS.prix} par mois, sans frais d'inscription. Début le ${ANGLAIS.debut}.</p>
+  </div>
+  <a class="btn btn-line" href="anglais.html">En savoir plus</a>
 </section>
 
 <section class="pro" aria-labelledby="pro-titre">
@@ -197,7 +189,7 @@ ${promoVideo()}
     <a class="link-card" href="https://ia.mintaservices.com" target="_blank" rel="noopener" data-mande-ia=""><strong>Demande à Mande-IA</strong><span>L'assistant en ligne répond en bambara, en français et en anglais.</span></a>
   </div>
 </section>`;
-  return page({ title: 'Minta Academy : formations tech et anglais en direct, depuis Ségou', description: 'Formations payantes en direct sur Google Meet, depuis Ségou, pour tout le Mali : formation tech (domaine, serveur, aaPanel, Node.js, IA locale) et Practical English.', body, current: 'cours' });
+  return page({ title: 'Minta Academy : formation tech et informatique en direct', description: 'Formation tech payante en direct sur Google Meet, pour tout le Mali : domaine, serveur, aaPanel, Node.js, GitHub, IA locale, Claude et MCP.', body, current: 'cours' });
 }
 
 const tete = (sur, titre, texte = '', id = '') => `<div class="v-head">${sur ? `<p class="v-eyebrow">${sur}</p>` : ''}<h2${id ? ` id="${id}"` : ''}>${titre}</h2>${texte ? `<p>${texte}</p>` : ''}</div>`;
@@ -317,7 +309,7 @@ ${vHero({
       ['Début', escape(PROMO.debut)],
       ['Fin', `${escape(PROMO.fin)}, avec les projets`],
       ['Horaire', escape(PROMO.horaire)],
-      ['Lieu', 'En direct sur Google Meet, depuis Ségou'],
+      ['Lieu', 'En direct sur Google Meet, de chez toi'],
       ['Prix', `<b>${PROMO.prix}</b> · étudiants ${PROMO.prixEtudiant}`],
     ], `<p class="v-countdown" data-deadline="${PROMO.finInscriptionsISO}">Inscriptions jusqu'au ${escape(PROMO.finInscriptions)}, ou dès que les ${PROMO.places} places sont prises.</p>`),
   })}
@@ -389,9 +381,8 @@ ${chiffres(A.chiffres)}
   ${tete('Le programme', '12 semaines de thèmes concrets', '', 'programme-titre')}
   <ol class="v-weeks">${A.programme.map((t, i) => { const [titre, reste] = t.split(' : '); return `<li><span>Semaine ${i + 1}</span><strong>${escape(titre)}</strong><em>${escape(reste || '')}</em></li>`; }).join('')}</ol>
 </section>
-<section class="v-band" aria-labelledby="formateur-titre">
-  <div><p class="v-eyebrow">Ton formateur</p><h2 id="formateur-titre">Le Professeur Issa Minta</h2><p>${escape(A.formateur)}</p></div>
-  <div class="v-band-side"><p class="v-eyebrow">Pour qui</p><p>${escape(A.pourQui)}</p></div>
+<section class="v-band" aria-labelledby="pourqui-titre">
+  <div><p class="v-eyebrow">Pour qui</p><h2 id="pourqui-titre">Pour ceux qui ont des bases et veulent parler</h2><p>${escape(A.pourQui)}</p></div>
 </section>
 <section class="v-sec v-duo" aria-labelledby="prix-titre">
   <article class="v-price is-star"><h3 id="prix-titre">Cours complet, 3 mois</h3><p class="v-amount"><strong>${escape(ANGLAIS.prix.replace(' FCFA', ''))}</strong> FCFA / mois</p><p class="v-price-detail">Soit ${escape(ANGLAIS.total)} au total. Aucun frais d'inscription.</p><ul><li>36 leçons en direct et sur WhatsApp</li><li>Paiement mois par mois, sans prélèvement automatique</li><li>Orange Money, Moov Money ou Wave</li><li>Attestation de participation</li></ul></article>
