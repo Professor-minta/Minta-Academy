@@ -8,7 +8,7 @@ const OUT = path.join(ROOT, 'site');
 const SITE_URL = 'https://mintaservices.com/academy/';
 const WHATSAPP = '22377295259';
 const EMAIL = 'contact@mintaservices.com';
-const VERSION = '12';
+const VERSION = '13';
 const C = require('./contenu');
 
 const jour = (iso, opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('fr-FR', { ...opts, timeZone: 'UTC' });
@@ -101,6 +101,7 @@ function page({ title, description, body, current, prefix = '' }) {
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ma-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
+<div class="scroll-bar" aria-hidden="true"></div>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
   <a class="brand" href="${prefix}index.html">${logo(prefix)}<span>Minta Academy</span></a>
@@ -127,41 +128,67 @@ ${body}
 
 function home() {
   const body = `
-<section class="hero">
-  <div class="hero-text">
-    <p class="kicker"><span aria-hidden="true"></span>Prochaine promotion : ${PROMO.debut}</p>
-    <h1>Apprends la tech avec un formateur, <span class="grad">en direct</span>.</h1>
-    <p class="lead">Minta Academy propose une <strong>formation tech payante en direct</strong> sur Google Meet, à suivre de chez toi partout au Mali : du nom de domaine et du serveur jusqu'à l'intelligence artificielle sans internet, avec un formateur et un petit groupe.</p>
-    <div class="actions">
-      <a class="btn btn-gold btn-shine" href="bamako.html">La formation tech en direct</a>
-      <a class="btn btn-line" href="entreprises.html">Installer Mande-IA dans mon entreprise</a>
-    </div>
+<section class="ph-hero" aria-labelledby="hero-titre">
+  <div class="ph-slides" aria-hidden="true">
+    <img class="on" src="/assets/images/photos/formation.webp" alt="" width="1200" height="675" fetchpriority="high">
+    <img data-src="/assets/images/photos/solutions-informatiques.webp" alt="" width="1200" height="675">
+    <img data-src="/assets/images/photos/intelligence-artificielle.webp" alt="" width="1200" height="675">
+    <img data-src="/assets/images/photos/sites-web.webp" alt="" width="1200" height="675">
   </div>
-  <figure class="terminal" aria-label="Exemple : Mande-IA v3 qui répond sur un ordinateur, sans internet">
-    <div class="term-bar"><i></i><i></i><i></i><span>PowerShell</span></div>
-    <pre class="term"><span class="t-prompt">PS C:\\Users\\Awa&gt;</span> <span class="t-type" data-text="ollama run professor-minta/mande-ia.v3">ollama run professor-minta/mande-ia.v3</span>
-<span class="t-line" data-delay="1"><span class="t-ai">&gt;&gt;&gt;</span> I ni ce ! C'est quoi un serveur VPS ?</span>
-<span class="t-line t-answer" data-delay="2">I ni ce ! Un VPS est un ordinateur qui tourne jour et nuit dans un centre de données. Tu t'y connectes avec SSH et tu y installes ton site ou ton application. On le voit à la séance 4 de la formation.</span></pre>
-    <figcaption><span class="dot" aria-hidden="true"></span>Réponse calculée sur ce PC, sans connexion</figcaption>
-  </figure>
+  <div class="ph-in">
+    <p class="ph-pill"><span aria-hidden="true"></span>Prochaine promotion : ${PROMO.debut}</p>
+    <h1 id="hero-titre">Apprends la tech avec un formateur, <span class="ph-gold">en direct</span>.</h1>
+    <p class="ph-lead">Une formation tech payante sur Google Meet, à suivre de chez toi partout au Mali : du nom de domaine et du serveur jusqu'à l'intelligence artificielle sans internet, avec un petit groupe.</p>
+    <div class="actions">
+      <a class="btn btn-gold btn-shine" href="bamako.html#inscription">Réserver ma place</a>
+      <a class="btn btn-glass" href="bamako.html">Voir le programme</a>
+    </div>
+    <div class="ph-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
 </section>
 
-<section class="pro pro-bamako" aria-labelledby="bamako-titre">
-  <div>
-    <h2 id="bamako-titre">Formation tech et informatique, en direct</h2>
-    <p>12 séances en direct sur Google Meet, avec un formateur et un groupe : Gmail et sécurité, payer en ligne, ton domaine, ton serveur et ton VPN, aaPanel, Node.js, GitHub, l'IA locale, <strong>nouveau : Claude, MCP et Claude Code</strong>, WhatsApp Business, l'OSINT éthique et ton projet final. <strong>Du ${PROMO.debut} au ${PROMO.fin}</strong>, ${PROMO.horaire}. ${PROMO.prix}, ${PROMO.prixEtudiant} pour les étudiants. 15 places.</p>
+<ul class="ph-facts" aria-label="La formation en bref">
+  <li><b>12 séances</b><span>en direct sur Google Meet</span></li>
+  <li><b>${PROMO.places} places</b><span>un petit groupe, suivi de près</span></li>
+  <li><b>${PROMO.prix}</b><span>${PROMO.prixEtudiant} pour les étudiants</span></li>
+  <li><b>1 attestation</b><span>après ton projet final</span></li>
+</ul>
+
+<div class="ticker" aria-hidden="true"><div>${(() => { const m = ['Nom de domaine', 'Serveur VPS', 'aaPanel', 'Node.js', 'GitHub', 'IA locale', 'Claude Code', 'MCP', 'WhatsApp Business', 'OSINT éthique']; return [...m, ...m].map((t) => `<span>${t}</span>`).join(''); })()}</div></div>
+
+<section class="sign" aria-labelledby="bamako-titre">
+  <div class="sign-in">
+    <figure class="sign-img">
+      <img src="/assets/images/photos/formation.webp" alt="Un formateur anime une séance de formation tech devant de jeunes Maliens" width="1200" height="675" loading="lazy">
+      <figcaption class="sign-badge">Début le ${sansJour(PROMO.debut)}<small>${PROMO.places} places seulement</small></figcaption>
+    </figure>
+    <div>
+      <p class="sign-kick">Formation tech et informatique</p>
+      <h2 id="bamako-titre">Ton site, ton serveur et ton IA, <em>en 3 semaines</em>.</h2>
+      <p>12 séances en direct avec un formateur et un groupe : Gmail et sécurité, payer en ligne, ton domaine, ton serveur et ton VPN, aaPanel, Node.js, GitHub, l'IA locale, <strong>nouveau : Claude, MCP et Claude Code</strong>, WhatsApp Business, l'OSINT éthique et ton projet final.</p>
+      <ul class="sign-list"><li>Du ${PROMO.debut} au ${PROMO.fin}</li><li>${PROMO.horaire}</li><li>${PROMO.prix}, ${PROMO.prixEtudiant} pour les étudiants</li></ul>
+      <div class="actions"><a class="btn btn-gold" href="bamako.html">Voir le programme et se pré-inscrire</a></div>
+    </div>
   </div>
-  <a class="btn btn-gold" href="bamako.html">Voir le programme et se pré-inscrire</a>
 </section>
 
 ${promoVideo()}
 
 <section class="ollama" aria-labelledby="ollama-titre">
-  <div class="ollama-in">
+  <div class="ollama-in ollama-duo">
+    <div>
     <h2 id="ollama-titre">Essaie Mande-IA v3 sur ton ordinateur</h2>
     <p>Installe <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a>, puis tape cette commande. Le modèle se télécharge une fois (environ 2 Go) et répond ensuite sans internet.</p>
     <div class="code code-hero"><pre><code>ollama run professor-minta/mande-ia.v3</code></pre><button class="copy" type="button">Copier</button></div>
     <p class="small">L'IA locale, Ollama et l'interface dans le navigateur sont expliqués pas à pas à la séance 9 de la formation tech.</p>
+    </div>
+    <figure class="terminal" aria-label="Exemple : Mande-IA v3 qui répond sur un ordinateur, sans internet">
+      <div class="term-bar"><i></i><i></i><i></i><span>PowerShell</span></div>
+      <pre class="term"><span class="t-prompt">PS C:\\Users\\Awa&gt;</span> <span class="t-type" data-text="ollama run professor-minta/mande-ia.v3">ollama run professor-minta/mande-ia.v3</span>
+<span class="t-line" data-delay="1"><span class="t-ai">&gt;&gt;&gt;</span> I ni ce ! C'est quoi un serveur VPS ?</span>
+<span class="t-line t-answer" data-delay="2">I ni ce ! Un VPS est un ordinateur qui tourne jour et nuit dans un centre de données. Tu t'y connectes avec SSH et tu y installes ton site ou ton application. On le voit à la séance 4 de la formation.</span></pre>
+      <figcaption><span class="dot" aria-hidden="true"></span>Réponse calculée sur ce PC, sans connexion</figcaption>
+    </figure>
   </div>
 </section>
 
