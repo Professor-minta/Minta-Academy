@@ -67,7 +67,7 @@ async function ajouter() {
       `Formule : ${formule.label}`,
       `Montant reçu : ${fcfa(formule.montant)} (${operateur}${transaction ? `, transaction ${transaction}` : ''})`,
       '',
-      'Ta place est confirmée. Le lien Google Meet t’est envoyé ici avant la première séance.',
+      'Ta place est confirmée. Le lieu de la formation t’est envoyé ici avant la première séance.',
       'Conditions : https://mintaservices.com/academy/conditions.html',
       'Remboursement : https://mintaservices.com/academy/remboursement.html',
       'Minta Services · Missira, Ségou · contact@mintaservices.com'

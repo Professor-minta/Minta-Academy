@@ -8,19 +8,20 @@ const OUT = path.join(ROOT, 'site');
 const SITE_URL = 'https://mintaservices.com/academy/';
 const WHATSAPP = '22377295259';
 const EMAIL = 'contact@mintaservices.com';
-const VERSION = '13';
+const VERSION = '14';
 const C = require('./contenu');
 
 const jour = (iso, opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('fr-FR', { ...opts, timeZone: 'UTC' });
 const plusJours = (iso, n) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const sansJour = (texte) => texte.replace(/^\S+ /, '');
 
-const seancesISO = [0, 1, 2].flatMap((w) => [0, 1, 2, 3].map((d) => plusJours(C.PROMO.debut, w * 7 + d)));
+const seancesISO = [0, 1, 2, 3].flatMap((w) => [0, 1].map((d) => plusJours(C.PROMO.debut, w * 7 + d)));
+const DERNIERE = seancesISO.length - 1;
 const PROMO = {
   ...C.PROMO,
   debutISO: C.PROMO.debut,
   debut: jour(C.PROMO.debut),
-  fin: jour(seancesISO[11]),
+  fin: jour(seancesISO[DERNIERE]),
   finInscriptions: jour(C.PROMO.finInscriptions),
   finInscriptionsISO: C.PROMO.finInscriptions,
 };
@@ -89,7 +90,7 @@ function page({ title, description, body, current, prefix = '' }) {
 <meta property="og:image" content="${SITE_URL}assets/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo de Minta Academy : formation tech en direct">
+<meta property="og:image:alt" content="Logo de Minta Academy : formation tech en présentiel">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE_URL}assets/partage.jpg">
 <link rel="icon" href="${prefix}assets/minta-academy-192.png" type="image/png">
@@ -120,7 +121,7 @@ ${body}
   </div>
 </footer>
 <script src="${prefix}assets/app.js?v=${VERSION}" defer></script>
-<script src="/assets/js/mande-ia-bulle.js?v=1" defer></script>
+<script src="/assets/js/mande-ia-bulle.js?v=3" defer></script>
 </body>
 </html>
 `;
@@ -137,8 +138,8 @@ function home() {
   </div>
   <div class="ph-in">
     <p class="ph-pill"><span aria-hidden="true"></span>Prochaine promotion : ${PROMO.debut}</p>
-    <h1 id="hero-titre">Apprends la tech avec un formateur, <span class="ph-gold">en direct</span>.</h1>
-    <p class="ph-lead">Une formation tech payante sur Google Meet, à suivre de chez toi partout au Mali : du nom de domaine et du serveur jusqu'à l'intelligence artificielle sans internet, avec un petit groupe.</p>
+    <h1 id="hero-titre">Apprends la tech avec un formateur, <span class="ph-gold">en présentiel</span>.</h1>
+    <p class="ph-lead">Une formation tech payante, en salle avec le formateur, le samedi et le dimanche : du nom de domaine et du serveur jusqu'à l'intelligence artificielle sans internet, avec un petit groupe.</p>
     <div class="actions">
       <a class="btn btn-gold btn-shine" href="bamako.html#inscription">Réserver ma place</a>
       <a class="btn btn-glass" href="bamako.html">Voir le programme</a>
@@ -148,7 +149,7 @@ function home() {
 </section>
 
 <ul class="ph-facts" aria-label="La formation en bref">
-  <li><b>12 séances</b><span>en direct sur Google Meet</span></li>
+  <li><b>8 séances de 3 h</b><span>en présentiel, le week-end</span></li>
   <li><b>${PROMO.places} places</b><span>un petit groupe, suivi de près</span></li>
   <li><b>${PROMO.prix}</b><span>${PROMO.prixEtudiant} pour les étudiants</span></li>
   <li><b>1 attestation</b><span>après ton projet final</span></li>
@@ -164,8 +165,8 @@ function home() {
     </figure>
     <div>
       <p class="sign-kick">Formation tech et informatique</p>
-      <h2 id="bamako-titre">Ton site, ton serveur et ton IA, <em>en 3 semaines</em>.</h2>
-      <p>12 séances en direct avec un formateur et un groupe : Gmail et sécurité, payer en ligne, ton domaine, ton serveur et ton VPN, aaPanel, Node.js, GitHub, l'IA locale, <strong>nouveau : Claude, MCP et Claude Code</strong>, WhatsApp Business, l'OSINT éthique et ton projet final.</p>
+      <h2 id="bamako-titre">Ton site, ton serveur et ton IA, <em>en 4 semaines</em>.</h2>
+      <p>8 séances de 3 heures en présentiel, avec un formateur et un groupe : Gmail, sécurité et paiement en ligne, ton domaine, ton serveur et ton VPN, aaPanel et Node.js, GitHub, l'IA locale avec <strong>Claude, MCP et Claude Code</strong>, WhatsApp Business, l'OSINT éthique et ton projet final.</p>
       <ul class="sign-list"><li>Du ${PROMO.debut} au ${PROMO.fin}</li><li>${PROMO.horaire}</li><li>${PROMO.prix}, ${PROMO.prixEtudiant} pour les étudiants</li></ul>
       <div class="actions"><a class="btn btn-gold" href="bamako.html">Voir le programme et se pré-inscrire</a></div>
     </div>
@@ -180,13 +181,13 @@ ${promoVideo()}
     <h2 id="ollama-titre">Essaie Mande-IA v3 sur ton ordinateur</h2>
     <p>Installe <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a>, puis tape cette commande. Le modèle se télécharge une fois (environ 2 Go) et répond ensuite sans internet.</p>
     <div class="code code-hero"><pre><code>ollama run professor-minta/mande-ia.v3</code></pre><button class="copy" type="button">Copier</button></div>
-    <p class="small">L'IA locale, Ollama et l'interface dans le navigateur sont expliqués pas à pas à la séance 9 de la formation tech.</p>
+    <p class="small">L'IA locale, Ollama et l'interface dans le navigateur sont expliqués pas à pas à la séance 6 de la formation tech.</p>
     </div>
     <figure class="terminal" aria-label="Exemple : Mande-IA v3 qui répond sur un ordinateur, sans internet">
       <div class="term-bar"><i></i><i></i><i></i><span>PowerShell</span></div>
       <pre class="term"><span class="t-prompt">PS C:\\Users\\Awa&gt;</span> <span class="t-type" data-text="ollama run professor-minta/mande-ia.v3">ollama run professor-minta/mande-ia.v3</span>
 <span class="t-line" data-delay="1"><span class="t-ai">&gt;&gt;&gt;</span> I ni ce ! C'est quoi un serveur VPS ?</span>
-<span class="t-line t-answer" data-delay="2">I ni ce ! Un VPS est un ordinateur qui tourne jour et nuit dans un centre de données. Tu t'y connectes avec SSH et tu y installes ton site ou ton application. On le voit à la séance 4 de la formation.</span></pre>
+<span class="t-line t-answer" data-delay="2">I ni ce ! Un VPS est un ordinateur qui tourne jour et nuit dans un centre de données. Tu t'y connectes avec SSH et tu y installes ton site ou ton application. On le voit à la séance 3 de la formation.</span></pre>
       <figcaption><span class="dot" aria-hidden="true"></span>Réponse calculée sur ce PC, sans connexion</figcaption>
     </figure>
   </div>
@@ -195,7 +196,7 @@ ${promoVideo()}
 <section class="pro pro-sobre" aria-labelledby="anglais-titre">
   <div>
     <h2 id="anglais-titre">Practical English</h2>
-    <p>Un cours d'anglais parlé de 3 mois, en direct sur Google Meet. ${ANGLAIS.prix} par mois, sans frais d'inscription. Début le ${ANGLAIS.debut}.</p>
+    <p>Un cours d'anglais parlé de 3 mois, en présentiel le samedi et le dimanche. ${ANGLAIS.prix} par mois, sans frais d'inscription. Début le ${ANGLAIS.debut}.</p>
   </div>
   <a class="btn btn-line" href="anglais.html">En savoir plus</a>
 </section>
@@ -216,7 +217,7 @@ ${promoVideo()}
     <a class="link-card" href="https://ia.mintaservices.com" target="_blank" rel="noopener" data-mande-ia=""><strong>Demande à Mande-IA</strong><span>L'assistant en ligne répond en bambara, en français et en anglais.</span></a>
   </div>
 </section>`;
-  return page({ title: 'Minta Academy : formation tech et informatique en direct', description: 'Formation tech payante en direct sur Google Meet, pour tout le Mali : domaine, serveur, aaPanel, Node.js, GitHub, IA locale, Claude et MCP.', body, current: 'cours' });
+  return page({ title: 'Minta Academy : formation tech et informatique en présentiel', description: 'Formation tech payante en présentiel, 4 semaines le samedi et le dimanche : domaine, serveur, aaPanel, Node.js, GitHub, IA locale, Claude et MCP.', body, current: 'cours' });
 }
 
 const tete = (sur, titre, texte = '', id = '') => `<div class="v-head">${sur ? `<p class="v-eyebrow">${sur}</p>` : ''}<h2${id ? ` id="${id}"` : ''}>${titre}</h2>${texte ? `<p>${texte}</p>` : ''}</div>`;
@@ -318,13 +319,13 @@ ${chiffres(E.chiffres)}
 
 function bamako() {
   const T = C.TECH;
-  const question = 'Bonjour, j’ai une question sur la formation Minta Academy en direct.';
+  const question = 'Bonjour, j’ai une question sur la formation tech Minta Academy.';
   const court = (iso) => jour(iso, { day: 'numeric', month: 'long', year: 'numeric' });
-  const description = remplace(T.description, { debutCourt: jour(PROMO.debutISO, { day: 'numeric', month: 'long' }), finCourt: court(seancesISO[11]) });
-  const semaines = [0, 1, 2].map((w) => `<div class="v-week"><p class="v-week-name">Semaine ${w + 1}</p><ol>${[0, 1, 2, 3].map((d) => {
-    const n = w * 4 + d;
+  const description = remplace(T.description, { debutCourt: jour(PROMO.debutISO, { day: 'numeric', month: 'long' }), finCourt: court(seancesISO[DERNIERE]) });
+  const semaines = [0, 1, 2, 3].map((w) => `<div class="v-week"><p class="v-week-name">Semaine ${w + 1}</p><ol>${[0, 1].map((d) => {
+    const n = w * 2 + d;
     const iso = seancesISO[n];
-    return `<li${n === 11 ? ' class="is-final"' : ''}><time datetime="${iso}"><span>${escape(jour(iso, { weekday: 'short' }))}</span><strong>${escape(jour(iso, { day: 'numeric' }))}</strong><span>${escape(jour(iso, { month: 'short' }))}</span></time><p><b>Séance ${n + 1}</b>${escape(T.seances[n][0])}</p></li>`;
+    return `<li${n === DERNIERE ? ' class="is-final"' : ''}><time datetime="${iso}"><span>${escape(jour(iso, { weekday: 'short' }))}</span><strong>${escape(jour(iso, { day: 'numeric' }))}</strong><span>${escape(jour(iso, { month: 'short' }))}</span></time><p><b>Séance ${n + 1}</b>${escape(T.seances[n][0])}</p></li>`;
   }).join('')}</ol></div>`).join('');
   const body = `
 ${vHero({
@@ -336,18 +337,18 @@ ${vHero({
       ['Début', escape(PROMO.debut)],
       ['Fin', `${escape(PROMO.fin)}, avec les projets`],
       ['Horaire', escape(PROMO.horaire)],
-      ['Lieu', 'En direct sur Google Meet, de chez toi'],
+      ['Lieu', 'En présentiel, adresse envoyée sur WhatsApp'],
       ['Prix', `<b>${PROMO.prix}</b> · étudiants ${PROMO.prixEtudiant}`],
     ], `<p class="v-countdown" data-deadline="${PROMO.finInscriptionsISO}">Inscriptions jusqu'au ${escape(PROMO.finInscriptions)}, ou dès que les ${PROMO.places} places sont prises.</p>`),
   })}
 <div class="v-wrap">
 ${chiffres(T.chiffres)}
 <section class="v-sec" aria-labelledby="programme-titre">
-  ${tete('Le programme', '12 séances, du compte Gmail à ton projet final', 'Chaque élève reçoit un manuel avec une page par séance et les supports de cours.', 'programme-titre')}
+  ${tete('Le programme', '8 séances, du compte Gmail à ton projet final', 'Chaque élève reçoit un manuel avec une page par séance et les supports de cours.', 'programme-titre')}
   <ol class="v-grid v-grid-3 v-sessions">${T.seances.map(([t, d, tag], i) => `<li class="v-tile${tag === 'Nouveau' ? ' is-new' : ''}"><div class="v-tile-top"><span class="v-tile-n">${String(i + 1).padStart(2, '0')}</span><span class="v-tag">${escape(tag)}</span></div><h3>${escape(t)}</h3><p>${escape(d)}</p></li>`).join('')}</ol>
 </section>
 <section class="v-sec" aria-labelledby="calendrier-titre">
-  ${tete('Le calendrier', `Du ${escape(PROMO.debut)} au ${escape(PROMO.fin)}`, `Quatre soirs par semaine, ${escape(PROMO.horaire.replace(/^du lundi au jeudi, /, ''))}, pendant trois semaines.`, 'calendrier-titre')}
+  ${tete('Le calendrier', `Du ${escape(PROMO.debut)} au ${escape(PROMO.fin)}`, `Deux séances par semaine, ${escape(PROMO.horaire)}, pendant quatre semaines.`, 'calendrier-titre')}
   <div class="v-cal">${semaines}</div>
 </section>
 <section class="v-band" aria-labelledby="acquis-titre">
@@ -366,13 +367,13 @@ ${faq(T.faq)}
 ${formulaire({
     champs: [
       select('formule', 'Formule', T.formules.map((f) => f.option), true),
-      select('dispo', 'Tes disponibilités', [`Promotion du ${PROMO.debut}, le soir`, 'Une prochaine promotion, le soir', 'Une prochaine promotion, le samedi']),
+      select('dispo', 'Tes disponibilités', [`Promotion du ${PROMO.debut}, le week-end`, 'Une prochaine promotion, le week-end']),
       select('pc', 'As-tu un ordinateur ?', ['Oui', 'Non']),
       select('comptes', 'Ton domaine et ton serveur <small>(non compris dans le prix)</small>', ['Je les crée pendant la formation', 'Je note, je les crée plus tard', 'Je ne sais pas encore']),
     ].join('\n    '),
   })}
 </div>`;
-  return page({ title: `Formation Minta Academy en direct : début le ${sansJour(PROMO.debut)}, ${PROMO.places} places`, description, body, current: 'bamako' });
+  return page({ title: `Formation tech Minta Academy en présentiel : début le ${sansJour(PROMO.debut)}, ${PROMO.places} places`, description, body, current: 'bamako' });
 }
 
 function anglais() {
@@ -389,7 +390,7 @@ ${vHero({
     carte: carteInfos('Prochain groupe', [
       ['Début', escape(ANGLAIS.debut)],
       ['Fin', escape(ANGLAIS.fin)],
-      ['En direct', 'Google Meet, samedi et dimanche à 10 h'],
+      ['En salle', 'Samedi et dimanche à 10 h, en présentiel'],
       ['Chaque jour', 'Leçon et défis sur WhatsApp'],
       ['Prix', `<b>${ANGLAIS.prix}</b> par mois, sans frais d'inscription`],
     ], `<p class="v-countdown">${ANGLAIS.places} places par groupe, attribuées dans l'ordre des paiements.${escape(pause)}</p>`),
@@ -412,7 +413,7 @@ ${chiffres(A.chiffres)}
   <div><p class="v-eyebrow">Pour qui</p><h2 id="pourqui-titre">Pour ceux qui ont des bases et veulent parler</h2><p>${escape(A.pourQui)}</p></div>
 </section>
 <section class="v-sec v-duo" aria-labelledby="prix-titre">
-  <article class="v-price is-star"><h3 id="prix-titre">Cours complet, 3 mois</h3><p class="v-amount"><strong>${escape(ANGLAIS.prix.replace(' FCFA', ''))}</strong> FCFA / mois</p><p class="v-price-detail">Soit ${escape(ANGLAIS.total)} au total. Aucun frais d'inscription.</p><ul><li>36 leçons en direct et sur WhatsApp</li><li>Paiement mois par mois, sans prélèvement automatique</li><li>Orange Money, Moov Money ou Wave</li><li>Attestation de participation</li></ul></article>
+  <article class="v-price is-star"><h3 id="prix-titre">Cours complet, 3 mois</h3><p class="v-amount"><strong>${escape(ANGLAIS.prix.replace(' FCFA', ''))}</strong> FCFA / mois</p><p class="v-price-detail">Soit ${escape(ANGLAIS.total)} au total. Aucun frais d'inscription.</p><ul><li>36 leçons en salle et sur WhatsApp</li><li>Paiement mois par mois, sans prélèvement automatique</li><li>Orange Money, Moov Money ou Wave</li><li>Attestation de participation</li></ul></article>
   <article class="v-tile v-tile-soft"><h3>Ce qu'il te faut</h3><ul class="v-list">${A.materiel.map((m) => `<li>${escape(m)}</li>`).join('')}</ul><p class="v-note">Paie seulement sur un numéro envoyé par le WhatsApp officiel +223 77 29 52 59 : nous ne demandons jamais ton code secret.</p></article>
 </section>
 ${faq(A.faq)}
@@ -442,7 +443,7 @@ fs.mkdirSync(path.join(OUT, 'anglais'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'anglais', 'index.html'), `<!doctype html><meta charset="utf-8"><title>Practical English, Minta Academy</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE_URL}anglais.html"><meta http-equiv="refresh" content="0; url=../anglais.html"><script>location.replace('../anglais.html' + location.hash)</script><a href="../anglais.html">Practical English, Minta Academy</a>\n`);
 // L'adresse courte mintaservices.com/academy/bamako mène à la même page.
 fs.mkdirSync(path.join(OUT, 'bamako'), { recursive: true });
-fs.writeFileSync(path.join(OUT, 'bamako', 'index.html'), `<!doctype html><meta charset="utf-8"><title>Formation Minta Academy en direct</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE_URL}bamako.html"><meta http-equiv="refresh" content="0; url=../bamako.html"><script>location.replace('../bamako.html' + location.hash)</script><a href="../bamako.html">Formation Minta Academy en direct</a>\n`);
+fs.writeFileSync(path.join(OUT, 'bamako', 'index.html'), `<!doctype html><meta charset="utf-8"><title>Formation tech Minta Academy</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE_URL}bamako.html"><meta http-equiv="refresh" content="0; url=../bamako.html"><script>location.replace('../bamako.html' + location.hash)</script><a href="../bamako.html">Formation tech Minta Academy</a>\n`);
 // Les anciennes adresses des modules mènent à la formation tech : les supports sont réservés aux élèves inscrits.
 for (const f of fs.readdirSync(path.join(ROOT, 'modules')).filter((n) => /^\d{2}-.+\.md$/.test(n))) {
   fs.writeFileSync(path.join(OUT, f.replace(/\.md$/, '.html')), `<!doctype html><meta charset="utf-8"><title>Formation tech Minta Academy</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE_URL}bamako.html"><meta http-equiv="refresh" content="0; url=bamako.html"><script>location.replace('bamako.html')</script><a href="bamako.html">Formation tech Minta Academy</a>\n`);

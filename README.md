@@ -3,7 +3,7 @@
 **Les supports de cours de la formation tech en direct de Minta Academy.**
 Par **Minta Services**, Missira, Ségou, Mali.
 
-Ce dépôt contient les supports remis aux **élèves inscrits** à la formation tech de Minta Academy, une formation **payante**, en direct sur Google Meet, avec un formateur. Il contient aussi le code du site mintaservices.com/academy (pages de la formation tech, de Practical English et de l'offre entreprises).
+Ce dépôt contient les supports remis aux **élèves inscrits** à la formation tech de Minta Academy, une formation **payante**, en présentiel, avec un formateur. Il contient aussi le code du site mintaservices.com/academy (pages de la formation tech, de Practical English et de l'offre entreprises).
 
 Les supports de cours ne sont pas publics : ne les copie pas et ne les partage pas sans l'accord écrit de Minta Services.
 
@@ -11,12 +11,12 @@ Les supports de cours ne sont pas publics : ne les copie pas et ne les partage p
 
 | Formation | Format | Prix |
 |---|---|---|
-| Formation tech | 12 séances sur Google Meet, du lundi 11 au jeudi 28 janvier 2027, du lundi au jeudi de 18 h à 20 h (nouveau module : Claude, MCP et Claude Code) | 75 000 FCFA (50 000 FCFA pour les étudiants), 15 places |
-| Practical English | 3 mois, du samedi 9 janvier au dimanche 28 mars 2027, Google Meet le samedi et le dimanche à 10 h, leçon du mercredi sur WhatsApp | 15 000 FCFA par mois |
+| Formation tech | 8 séances de 3 h en présentiel sur 4 semaines, du samedi 9 au dimanche 31 janvier 2027, le samedi et le dimanche de 15 h à 18 h (avec Claude, MCP et Claude Code) | 75 000 FCFA (50 000 FCFA pour les étudiants), 15 places |
+| Practical English | 3 mois, du samedi 9 janvier au dimanche 28 mars 2027, en présentiel le samedi et le dimanche à 10 h, leçon du mercredi sur WhatsApp | 15 000 FCFA par mois |
 
 Le domaine et le serveur ne sont pas compris : le formateur montre chaque inscription et chaque paiement à l'écran, et l'élève qui le souhaite crée et paie lui-même les siens.
 
-Pour découvrir Minta Services avant de s'inscrire : les vidéos gratuites sur WhatsApp et sur les réseaux sociaux, et la communauté WhatsApp ([+223 77 29 52 59](https://wa.me/22377295259)).
+Pour découvrir Minta Services avant de s'inscrire : nos vidéos sur WhatsApp et sur les réseaux sociaux, et la communauté WhatsApp ([+223 77 29 52 59](https://wa.me/22377295259)).
 
 ## Les 10 supports de cours
 
@@ -43,7 +43,7 @@ Pour découvrir Minta Services avant de s'inscrire : les vidéos gratuites sur W
 
 ## Changer les dates ou les prix
 
-Tout le texte des pages Formation tech, Practical English et Entreprises est dans `scripts/contenu.js`. Pour changer une date, modifie seulement les dates au format AAAA-MM-JJ de `PROMO` et `ANGLAIS` (la fin de la formation tech et le calendrier des 12 séances se calculent tout seuls), puis lance `npm run build`. Le site généré ne contient pas les supports de cours.
+Tout le texte des pages Formation tech, Practical English et Entreprises est dans `scripts/contenu.js`. Pour changer une date, modifie seulement les dates au format AAAA-MM-JJ de `PROMO` et `ANGLAIS` (la fin de la formation tech et le calendrier des 8 séances du week-end se calculent tout seuls ; `PROMO.debut` doit être un samedi), puis lance `npm run build`. Le site généré ne contient pas les supports de cours.
 
 ## Pour les entreprises
 
