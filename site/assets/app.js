@@ -58,7 +58,7 @@
     const data = new FormData(inscription);
     const value = (name) => String(data.get(name) || '').trim();
     const lines = [
-      inscription.dataset.intro || 'Bonjour Minta Academy, je souhaite me pré-inscrire à la formation tech en direct (Google Meet).',
+      inscription.dataset.intro || 'Bonjour Minta Academy, je souhaite me pré-inscrire à la formation tech en présentiel.',
       '',
       `Nom : ${value('nom')}`,
       `WhatsApp : ${value('tel')}`

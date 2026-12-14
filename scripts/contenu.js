@@ -2,9 +2,9 @@
 // Pour changer une date : modifie seulement les dates au format AAAA-MM-JJ, puis lance « npm run build ».
 
 const PROMO = {
-  debut: '2027-01-11',
-  finInscriptions: '2027-01-08',
-  horaire: 'du lundi au jeudi, de 18 h à 20 h',
+  debut: '2027-01-09',
+  finInscriptions: '2027-01-07',
+  horaire: 'le samedi et le dimanche, de 15 h à 18 h',
   prix: '75 000 FCFA',
   prixEtudiant: '50 000 FCFA',
   places: 15,
@@ -20,23 +20,19 @@ const ANGLAIS = {
 };
 
 const TECH = {
-  titre: 'La formation tech Minta Academy en direct',
-  description: '12 séances en direct sur Google Meet, du {debutCourt} au {finCourt}, depuis chez toi partout au Mali, pour mettre en ligne ton site, ton serveur et ton IA locale, et faire travailler Claude sur ta machine. 75 000 FCFA, 15 places.',
-  accroche: 'Mets en ligne ton site, ton serveur et <span class="grad">ton IA</span>, en 3 semaines.',
-  intro: 'Une formation payante, en direct sur Google Meet : le formateur partage son écran, tu pratiques sur ton ordinateur et tu avances avec un petit groupe. Tu la suis de chez toi, où que tu sois au Mali.',
-  chiffres: [['12', 'séances en direct'], ['24 h', 'de pratique guidée'], ['15', 'places seulement'], ['1 mois', 'de suivi WhatsApp']],
+  titre: 'La formation tech Minta Academy en présentiel',
+  description: '8 séances de 3 heures en présentiel, le samedi et le dimanche, du {debutCourt} au {finCourt}, pour mettre en ligne ton site, ton serveur et ton IA locale, et faire travailler Claude sur ta machine. 75 000 FCFA, 15 places.',
+  accroche: 'Mets en ligne ton site, ton serveur et <span class="grad">ton IA</span>, en 4 semaines.',
+  intro: 'Une formation payante, en présentiel, dans la même salle que le formateur : il te montre chaque étape, tu pratiques sur ton ordinateur et tu avances avec un petit groupe, le samedi et le dimanche.',
+  chiffres: [['8', 'séances en présentiel'], ['24 h', 'de pratique guidée'], ['15', 'places seulement'], ['1 mois', 'de suivi WhatsApp']],
   seances: [
-    ['Gmail et sécurité', 'Un compte professionnel bien protégé : double authentification, mots de passe, récupération.', 'Base'],
-    ['Payer en ligne depuis le Mali', 'La carte qu\'acceptent les services en ligne, et comment l\'utiliser sans risque.', 'Base'],
+    ['Gmail, sécurité et paiement en ligne', 'Un compte professionnel bien protégé, et la carte qu\'acceptent les services en ligne, utilisée sans risque.', 'Base'],
     ['Ton nom de domaine', 'Choisir et acheter ton domaine sur Namecheap, puis comprendre les DNS.', 'Web'],
     ['Ton serveur et ton VPN', 'Un serveur DigitalOcean, et ton VPN avec 3x-ui : VLESS, v2rayNG et V2Box.', 'Serveur'],
-    ['aaPanel', 'Tes sites en ligne avec un panneau simple, et le cadenas HTTPS.', 'Serveur'],
-    ['Sites PHP et Node.js', 'Déployer une vraie application sur ton serveur et la garder en marche.', 'Web'],
+    ['aaPanel, sites PHP et Node.js', 'Tes sites en ligne avec HTTPS, et une vraie application qui reste en marche.', 'Serveur'],
     ['Le fichier .env et GitHub', 'Tes clés à l\'abri, ton code sauvegardé et versionné.', 'Code'],
-    ['L\'IA locale', 'Ollama et Mande-IA v3 : une IA qui répond sur ta machine, sans internet.', 'IA'],
-    ['Claude, MCP et Claude Code', 'Connecter l\'IA à ta machine et à ton serveur, pour qu\'elle travaille avec toi en temps réel.', 'Nouveau'],
-    ['Meta et WhatsApp Business', 'Vérifier ton entreprise et brancher WhatsApp à tes outils.', 'Business'],
-    ['L\'OSINT éthique', 'Vérifier une information et protéger tes propres traces en ligne.', 'Sécurité'],
+    ['L\'IA locale, Claude et MCP', 'Mande-IA v3 sur ta machine avec Ollama, puis Claude Code connecté à ton serveur avec MCP.', 'Nouveau'],
+    ['WhatsApp Business et OSINT éthique', 'Brancher WhatsApp à tes outils, vérifier une information et protéger tes traces en ligne.', 'Business'],
     ['Ton projet final', 'Tu présentes ce que tu as construit devant le groupe.', 'Projet'],
   ],
   acquis: [
@@ -50,35 +46,35 @@ const TECH = {
     ['Une attestation', 'Minta Academy, après ton projet final'],
   ],
   formules: [
-    { nom: 'Formation complète', prix: '75 000', unite: 'FCFA', detail: '12 séances sur 3 semaines', points: ['Manuel de l\'élève', 'Attestation', 'Suivi WhatsApp d\'un mois'], vedette: true, option: 'Formation complète (75 000 FCFA)' },
-    { nom: 'Étudiant', prix: '50 000', unite: 'FCFA', detail: '12 séances sur 3 semaines', points: ['La même formation', 'Sur photo de la carte d\'étudiant'], option: 'Formation complète, étudiant (50 000 FCFA)' },
+    { nom: 'Formation complète', prix: '75 000', unite: 'FCFA', detail: '8 séances sur 4 semaines', points: ['Manuel de l\'élève', 'Attestation', 'Suivi WhatsApp d\'un mois'], vedette: true, option: 'Formation complète (75 000 FCFA)' },
+    { nom: 'Étudiant', prix: '50 000', unite: 'FCFA', detail: '8 séances sur 4 semaines', points: ['La même formation', 'Sur photo de la carte d\'étudiant'], option: 'Formation complète, étudiant (50 000 FCFA)' },
     { nom: 'Atelier d\'un sujet', prix: '15 000', unite: 'FCFA', detail: '1 journée', points: ['Pratique guidée', 'Fichiers et groupe WhatsApp'], option: 'Atelier d\'un sujet (15 000 FCFA)' },
-    { nom: 'En entreprise', prix: 'Dès 300 000', unite: 'FCFA', detail: 'En ligne ou sur place', points: ['Jusqu\'à 10 personnes', 'Programme adapté, sur devis'], option: 'Formation en entreprise (sur devis)' },
+    { nom: 'En entreprise', prix: 'Dès 300 000', unite: 'FCFA', detail: 'Dans vos locaux', points: ['Jusqu\'à 10 personnes', 'Programme adapté, sur devis'], option: 'Formation en entreprise (sur devis)' },
   ],
   etapes: [
     ['Tu te pré-inscris', 'Avec le formulaire en bas de cette page. Il ne t\'engage à rien.'],
     ['Nous t\'écrivons sur WhatsApp', 'Pour répondre à tes questions et vérifier qu\'il reste de la place.'],
     ['Tu paies par Mobile Money', 'Orange Money, Moov Money ou Wave, sur le numéro marchand envoyé par notre WhatsApp officiel. Ta place est réservée quand le paiement est vérifié, et tu reçois un reçu.'],
-    ['Tu reçois le lien Google Meet', 'Avant chaque séance, avec ton manuel de l\'élève.'],
+    ['Tu reçois le lieu et ton manuel', 'Le lieu de la formation t\'est envoyé sur WhatsApp avant la première séance, avec ton manuel de l\'élève.'],
   ],
   faq: [
     ['Faut-il déjà savoir programmer ?', 'Non. On part du compte Gmail et on avance pas à pas. Il faut savoir utiliser un ordinateur et être motivé.'],
     ['Le domaine et le serveur sont-ils compris ?', 'Non. Le formateur montre chaque inscription et chaque paiement à l\'écran. Si tu as un ordinateur et une carte prête, tu crées tes comptes pendant la séance et tu paies toi-même : ils sont à ton nom. Sinon, tu notes chaque étape dans ton manuel et tu les refais plus tard.'],
     ['Que se passe-t-il si je rate une séance ?', 'Tu retrouves la page de la séance dans ton manuel, et le formateur répond à tes questions sur WhatsApp pendant un mois.'],
-    ['Quel matériel faut-il ?', 'Un ordinateur portable ou de bureau, et assez de forfait internet pour 2 heures de vidéo par séance. Un téléphone ne suffit pas : chaque séance est pratique.'],
+    ['Quel matériel faut-il ?', 'Un ordinateur portable, que tu apportes à chaque séance. Un téléphone ne suffit pas : chaque séance est pratique.'],
     ['Comment savoir que je paie au bon numéro ?', 'Paie seulement sur un numéro envoyé par le WhatsApp officiel +223 77 29 52 59. Nous ne demandons jamais ton code secret.'],
   ],
 };
 
 const EN = {
   titre: 'Practical English, Minta Academy',
-  description: 'Cours d\'anglais parlé en ligne, 3 mois, 36 leçons. Google Meet le samedi et le dimanche à 10 h, WhatsApp chaque jour. 15 000 FCFA par mois, sans frais d\'inscription. Début le {debutCourt}.',
+  description: 'Cours d\'anglais parlé en présentiel, 3 mois, 36 leçons. En salle le samedi et le dimanche à 10 h, WhatsApp chaque jour. 15 000 FCFA par mois, sans frais d\'inscription. Début le {debutCourt}.',
   accroche: 'Parle anglais <span class="grad">avec confiance</span>, en 3 mois.',
   intro: 'Tu comprends l\'anglais, mais tu bloques quand il faut parler ? Ici, on ne récite pas des règles : on parle, chaque semaine, sur de vraies situations.',
-  chiffres: [['36', 'leçons en 3 mois'], ['2', 'séances Meet par semaine'], ['5 min', 'de défi chaque jour'], ['20', 'places par groupe']],
+  chiffres: [['36', 'leçons en 3 mois'], ['2', 'séances en salle par semaine'], ['5 min', 'de défi chaque jour'], ['20', 'places par groupe']],
   semaine: [
-    ['Samedi', 'Google Meet · 10 h', '55 minutes en direct. Chacun parle à chaque séance.'],
-    ['Dimanche', 'Google Meet · 10 h', '55 minutes en direct, pour remettre la leçon en pratique.'],
+    ['Samedi', 'En salle · 10 h', '55 minutes en présentiel. Chacun parle à chaque séance.'],
+    ['Dimanche', 'En salle · 10 h', '55 minutes en présentiel, pour remettre la leçon en pratique.'],
     ['Mercredi', 'WhatsApp', 'La leçon de la semaine : une courte vidéo, les phrases clés, l\'audio et un devoir en message vocal.'],
     ['Chaque jour', 'WhatsApp', 'Un petit défi de 5 minutes pour pratiquer sans pression.'],
   ],
@@ -102,7 +98,7 @@ const EN = {
     'En situation réelle : entretien, pitch, bilan final',
   ],
   pourQui: 'Pour les élèves, étudiants, enseignants, commerçants et travailleurs qui ont déjà des bases et veulent parler avec confiance. Avant l\'inscription, tu envoies un message vocal d\'une minute en anglais pour connaître ton niveau.',
-  materiel: ['Un téléphone ou un ordinateur, avec WhatsApp et Google Meet', 'Des écouteurs avec micro', 'Assez de forfait internet pour une heure de vidéo, le samedi et le dimanche'],
+  materiel: ['Un téléphone avec WhatsApp, pour la leçon et les défis de la semaine', 'Un cahier et un stylo pour les séances en salle', 'Des écouteurs pour écouter les audios de la leçon'],
   faq: [
     ['Je suis débutant complet, puis-je m\'inscrire ?', 'Ce cours est fait pour ceux qui ont déjà des bases. Envoie-nous un message vocal d\'une minute : nous te dirons honnêtement si le cours te convient.'],
     ['Comment se paie le cours ?', 'Mois par mois, avant le premier cours du mois, par Orange Money, Moov Money ou Wave. Aucun prélèvement automatique et aucun frais d\'inscription.'],

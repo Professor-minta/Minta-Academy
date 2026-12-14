@@ -9,7 +9,7 @@ const FILE = process.env.REGISTRE_PAIEMENTS || path.join(os.homedir(), 'minta-pa
 const HEADER = 'reference,date,nom,whatsapp,formule,montant,operateur,transaction';
 const PLACES = { tech: 15, anglais: 20 };
 const FORMULES = [
-  { id: 'tech', label: 'Formation tech complète (12 séances, 7–24 déc. 2026)', montant: 75000, places: 'tech' },
+  { id: 'tech', label: 'Formation tech complète (8 séances, 9–31 janv. 2027)', montant: 75000, places: 'tech' },
   { id: 'tech-etudiant', label: 'Formation tech, tarif étudiant (carte vérifiée)', montant: 50000, places: 'tech' },
   { id: 'atelier', label: 'Atelier d’un sujet, 1 journée', montant: 15000 },
   { id: 'anglais', label: 'Practical English, 1 mois', montant: 15000, places: 'anglais' }
@@ -67,7 +67,7 @@ async function ajouter() {
       `Formule : ${formule.label}`,
       `Montant reçu : ${fcfa(formule.montant)} (${operateur}${transaction ? `, transaction ${transaction}` : ''})`,
       '',
-      'Ta place est confirmée. Le lien Google Meet t’est envoyé ici avant la première séance.',
+      'Ta place est confirmée. Le lieu de la formation t’est envoyé ici avant la première séance.',
       'Conditions : https://mintaservices.com/academy/conditions.html',
       'Remboursement : https://mintaservices.com/academy/remboursement.html',
       'Minta Services · Missira, Ségou · contact@mintaservices.com'
