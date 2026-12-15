@@ -8,7 +8,7 @@ const OUT = path.join(ROOT, 'site');
 const SITE_URL = 'https://mintaservices.com/academy/';
 const WHATSAPP = '22377295259';
 const EMAIL = 'contact@mintaservices.com';
-const VERSION = '14';
+const VERSION = '15';
 const C = require('./contenu');
 
 const jour = (iso, opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('fr-FR', { ...opts, timeZone: 'UTC' });
@@ -121,7 +121,8 @@ ${body}
   </div>
 </footer>
 <script src="${prefix}assets/app.js?v=${VERSION}" defer></script>
-<script src="/assets/js/mande-ia-bulle.js?v=3" defer></script>
+<script src="/assets/js/mande-ia-bulle.js?v=4" defer></script>
+<script src="/assets/js/pixel.js?v=1" defer></script>
 </body>
 </html>
 `;
