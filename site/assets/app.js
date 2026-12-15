@@ -67,7 +67,11 @@
       if (value(name)) lines.push(`${label} : ${value(name)}`);
     }
     if (value('quartier')) lines.push(`Quartier ou ville : ${value('quartier')}`);
-    window.location.href = `https://wa.me/${inscription.dataset.inscription}?text=${encodeURIComponent(lines.join('\n'))}`;
+    const cible = `https://wa.me/${inscription.dataset.inscription}?text=${encodeURIComponent(lines.join('\n'))}`;
+    if (typeof window.mintaPixel === 'function') {
+      window.mintaPixel('Lead', { content_name: value('formule') || 'formation-tech', currency: 'XOF' });
+      setTimeout(() => { window.location.href = cible; }, 350);
+    } else window.location.href = cible;
   });
 
   const theme = document.querySelector('.theme');
