@@ -149,7 +149,7 @@ function home() {
 </section>
 
 <ul class="ph-facts" aria-label="La formation en bref">
-  <li><b>8 séances de 3 h</b><span>en présentiel, le week-end</span></li>
+  <li><b>8 séances de 2 h</b><span>en présentiel, le week-end</span></li>
   <li><b>${PROMO.places} places</b><span>un petit groupe, suivi de près</span></li>
   <li><b>${PROMO.prix}</b><span>${PROMO.prixEtudiant} pour les étudiants</span></li>
   <li><b>1 attestation</b><span>après ton projet final</span></li>
@@ -166,7 +166,7 @@ function home() {
     <div>
       <p class="sign-kick">Formation tech et informatique</p>
       <h2 id="bamako-titre">Ton site, ton serveur et ton IA, <em>en 4 semaines</em>.</h2>
-      <p>8 séances de 3 heures en présentiel, avec un formateur et un groupe : Gmail, sécurité et paiement en ligne, ton domaine, ton serveur et ton VPN, aaPanel et Node.js, GitHub, l'IA locale avec <strong>Claude, MCP et Claude Code</strong>, WhatsApp Business, l'OSINT éthique et ton projet final.</p>
+      <p>8 séances de 2 heures en présentiel, avec un formateur et un groupe : Gmail, sécurité et paiement en ligne, ton domaine, ton serveur et ton VPN, aaPanel et Node.js, GitHub, l'IA locale avec <strong>Claude, MCP et Claude Code</strong>, WhatsApp Business, l'OSINT éthique et ton projet final.</p>
       <ul class="sign-list"><li>Du ${PROMO.debut} au ${PROMO.fin}</li><li>${PROMO.horaire}</li><li>${PROMO.prix}, ${PROMO.prixEtudiant} pour les étudiants</li></ul>
       <div class="actions"><a class="btn btn-gold" href="bamako.html">Voir le programme et se pré-inscrire</a></div>
     </div>

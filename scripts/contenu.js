@@ -4,7 +4,7 @@
 const PROMO = {
   debut: '2027-01-09',
   finInscriptions: '2027-01-07',
-  horaire: 'le samedi et le dimanche, de 15 h à 18 h',
+  horaire: 'le samedi et le dimanche, de 18 h à 20 h',
   prix: '75 000 FCFA',
   prixEtudiant: '50 000 FCFA',
   places: 15,
@@ -21,10 +21,10 @@ const ANGLAIS = {
 
 const TECH = {
   titre: 'La formation tech Minta Academy en présentiel',
-  description: '8 séances de 3 heures en présentiel, le samedi et le dimanche, du {debutCourt} au {finCourt}, pour mettre en ligne ton site, ton serveur et ton IA locale, et faire travailler Claude sur ta machine. 75 000 FCFA, 15 places.',
+  description: '8 séances de 2 heures en présentiel, le samedi et le dimanche, du {debutCourt} au {finCourt}, pour mettre en ligne ton site, ton serveur et ton IA locale, et faire travailler Claude sur ta machine. 75 000 FCFA, 15 places.',
   accroche: 'Mets en ligne ton site, ton serveur et <span class="grad">ton IA</span>, en 4 semaines.',
   intro: 'Une formation payante, en présentiel, dans la même salle que le formateur : il te montre chaque étape, tu pratiques sur ton ordinateur et tu avances avec un petit groupe, le samedi et le dimanche.',
-  chiffres: [['8', 'séances en présentiel'], ['24 h', 'de pratique guidée'], ['15', 'places seulement'], ['1 mois', 'de suivi WhatsApp']],
+  chiffres: [['8', 'séances en présentiel'], ['16 h', 'de pratique guidée'], ['15', 'places seulement'], ['1 mois', 'de suivi WhatsApp']],
   seances: [
     ['Gmail, sécurité et paiement en ligne', 'Un compte professionnel bien protégé, et la carte qu\'acceptent les services en ligne, utilisée sans risque.', 'Base'],
     ['Ton nom de domaine', 'Choisir et acheter ton domaine sur Namecheap, puis comprendre les DNS.', 'Web'],
