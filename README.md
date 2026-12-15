@@ -11,7 +11,7 @@ Les supports de cours ne sont pas publics : ne les copie pas et ne les partage p
 
 | Formation | Format | Prix |
 |---|---|---|
-| Formation tech | 8 séances de 3 h en présentiel sur 4 semaines, du samedi 9 au dimanche 31 janvier 2027, le samedi et le dimanche de 15 h à 18 h (avec Claude, MCP et Claude Code) | 75 000 FCFA (50 000 FCFA pour les étudiants), 15 places |
+| Formation tech | 8 séances de 2 h en présentiel sur 4 semaines, du samedi 9 au dimanche 31 janvier 2027, le samedi et le dimanche de 18 h à 20 h (avec Claude, MCP et Claude Code) | 75 000 FCFA (50 000 FCFA pour les étudiants), 15 places |
 | Practical English | 3 mois, du samedi 9 janvier au dimanche 28 mars 2027, en présentiel le samedi et le dimanche à 10 h, leçon du mercredi sur WhatsApp | 15 000 FCFA par mois |
 
 Le domaine et le serveur ne sont pas compris : le formateur montre chaque inscription et chaque paiement à l'écran, et l'élève qui le souhaite crée et paie lui-même les siens.
