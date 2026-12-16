@@ -357,7 +357,7 @@ ${chiffres(T.chiffres)}
   <ul class="v-checks v-checks-2">${T.acquis.map(([t, d]) => `<li><b>${escape(t)}</b> ${escape(d)}</li>`).join('')}</ul>
 </section>
 <section class="v-sec" aria-labelledby="formules-titre">
-  ${tete('Les formules', 'Un prix clair, payé une fois', 'Le domaine et le serveur ne sont pas compris : tu les crées et les paies toi-même, à ton nom, si tu le souhaites.', 'formules-titre')}
+  ${tete('Les formules', 'Un prix clair, payé une fois', `Le domaine et le serveur ne sont pas compris : tu les crées et les paies toi-même, à ton nom, si tu le souhaites. <a href="${C.NAMECHEAP}" target="_blank" rel="sponsored noopener">Acheter ton domaine sur Namecheap</a> <small>(lien partenaire : Minta Academy peut recevoir une commission, sans frais pour toi)</small>.`, 'formules-titre')}
   <div class="v-grid v-grid-4 v-prices">${T.formules.map((f) => `<article class="v-price${f.vedette ? ' is-star' : ''}">${f.vedette ? '<span class="v-ribbon">Le plus choisi</span>' : ''}<h3>${escape(f.nom)}</h3><p class="v-amount"><strong>${escape(f.prix)}</strong> ${escape(f.unite)}</p><p class="v-price-detail">${escape(f.detail)}</p><ul>${f.points.map((p) => `<li>${escape(p)}</li>`).join('')}</ul></article>`).join('')}</div>
 </section>
 <section class="v-sec" aria-labelledby="etapes-titre">
