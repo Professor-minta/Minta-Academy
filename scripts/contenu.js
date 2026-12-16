@@ -139,4 +139,6 @@ const ENT = {
   donnees: 'Tout tourne dans vos locaux. Les questions, les réponses et les documents restent sur vos machines : ni Minta Services, ni un service étranger n\'y ont accès.',
 };
 
-module.exports = { PROMO, ANGLAIS, TECH, EN, ENT };
+const NAMECHEAP = 'https://namecheap.pxf.io/KBDW6n';
+
+module.exports = { PROMO, ANGLAIS, TECH, EN, ENT, NAMECHEAP };

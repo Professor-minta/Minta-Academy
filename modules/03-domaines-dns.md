@@ -21,6 +21,9 @@ Les serveurs se trouvent par leur adresse IP, par exemple `203.0.113.10`. Person
 
 Les `.com` et `.africa` s'achètent chez un **registraire** comme Namecheap, Cloudflare ou Porkbun, avec une carte bancaire. Pour un `.ml`, adresse-toi à un revendeur agréé pour l'extension malienne.
 
+> **Acheter ton domaine sur Namecheap :** [namecheap.pxf.io/KBDW6n](https://namecheap.pxf.io/KBDW6n)  
+> Lien partenaire : Minta Academy peut recevoir une commission, sans frais en plus pour toi. Tu peux aussi aller directement sur namecheap.com.
+
 Au moment de l'achat :
 
 1. **Active la protection de la vie privée** (souvent gratuite, appelée « Withheld for Privacy » chez Namecheap) : ton nom, ton téléphone et ton adresse ne seront pas publics.
