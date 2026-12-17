@@ -87,12 +87,12 @@ function page({ title, description, body, current, prefix = '' }) {
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Minta Academy">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:image" content="${SITE_URL}assets/partage.jpg">
+<meta property="og:image" content="${SITE_URL}assets/partage-formations.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo de Minta Academy : formation tech en présentiel">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${SITE_URL}assets/partage.jpg">
+<meta name="twitter:image" content="${SITE_URL}assets/partage-formations.jpg">
 <link rel="icon" href="${prefix}assets/minta-academy-192.png" type="image/png">
 <link rel="apple-touch-icon" href="${prefix}assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
