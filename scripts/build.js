@@ -153,7 +153,7 @@ function home() {
   <li><b>8 séances de 2 h</b><span>en présentiel, le week-end</span></li>
   <li><b>${PROMO.places} places</b><span>un petit groupe, suivi de près</span></li>
   <li><b>${PROMO.prix}</b><span>${PROMO.prixEtudiant} pour les étudiants</span></li>
-  <li><b>1 attestation</b><span>après ton projet final</span></li>
+  <li><b>1 attestation</b><span>après votre projet final</span></li>
 </ul>
 
 <div class="ticker" aria-hidden="true"><div>${(() => { const m = ['Nom de domaine', 'Serveur VPS', 'aaPanel', 'Node.js', 'GitHub', 'IA locale', 'Claude Code', 'MCP', 'WhatsApp Business', 'OSINT éthique']; return [...m, ...m].map((t) => `<span>${t}</span>`).join(''); })()}</div></div>
@@ -161,13 +161,13 @@ function home() {
 <section class="sign" aria-labelledby="bamako-titre">
   <div class="sign-in">
     <figure class="sign-img">
-      <img src="/assets/images/photos/formation.webp" alt="Un formateur anime une séance de formation tech devant de jeunes Maliens" width="1200" height="675" loading="lazy">
+      <img src="/assets/images/photos/formation.webp" alt="Séance pratique de formation tech Minta Academy" width="1200" height="675" loading="lazy">
       <figcaption class="sign-badge">Début le ${sansJour(PROMO.debut)}<small>${PROMO.places} places seulement</small></figcaption>
     </figure>
     <div>
       <p class="sign-kick">Formation tech et informatique</p>
-      <h2 id="bamako-titre">Ton site, ton serveur et ton IA, <em>en 4 semaines</em>.</h2>
-      <p>8 séances de 2 heures en présentiel, avec un formateur et un groupe : Gmail, sécurité et paiement en ligne, ton domaine, ton serveur et ton VPN, aaPanel et Node.js, GitHub, l'IA locale avec <strong>Claude, MCP et Claude Code</strong>, WhatsApp Business, l'OSINT éthique et ton projet final.</p>
+      <h2 id="bamako-titre">Votre site, votre serveur et votre IA, <em>en 4 semaines</em>.</h2>
+      <p>8 séances pratiques de 2 heures en présentiel, en petit groupe : Gmail, sécurité et paiement en ligne, votre domaine, votre serveur et votre VPN, aaPanel et Node.js, GitHub, l'IA locale avec <strong>Claude, MCP et Claude Code</strong>, WhatsApp Business, l'OSINT éthique et votre projet final.</p>
       <ul class="sign-list"><li>Du ${PROMO.debut} au ${PROMO.fin}</li><li>${PROMO.horaire}</li><li>${PROMO.prix}, ${PROMO.prixEtudiant} pour les étudiants</li></ul>
       <div class="actions"><a class="btn btn-gold" href="bamako.html">Voir le programme et se pré-inscrire</a></div>
     </div>
@@ -179,8 +179,8 @@ ${promoVideo()}
 <section class="ollama" aria-labelledby="ollama-titre">
   <div class="ollama-in ollama-duo">
     <div>
-    <h2 id="ollama-titre">Essaie Mande-IA v3 sur ton ordinateur</h2>
-    <p>Installe <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a>, puis tape cette commande. Le modèle se télécharge une fois (environ 2 Go) et répond ensuite sans internet.</p>
+    <h2 id="ollama-titre">Essayez Mande-IA v3 sur votre ordinateur</h2>
+    <p>Installez <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a>, puis tapez cette commande. Le modèle se télécharge une fois (environ 2 Go) et répond ensuite sans internet.</p>
     <div class="code code-hero"><pre><code>ollama run professor-minta/mande-ia.v3</code></pre><button class="copy" type="button">Copier</button></div>
     <p class="small">L'IA locale, Ollama et l'interface dans le navigateur sont expliqués pas à pas à la séance 6 de la formation tech.</p>
     </div>
@@ -213,9 +213,9 @@ ${promoVideo()}
 <section class="ensemble" aria-labelledby="ensemble-titre">
   <h2 id="ensemble-titre">Nous contacter</h2>
   <div class="ensemble-grid">
-    <a class="link-card" href="${wa('Bonjour Minta Academy, j’ai une question sur vos formations.')}" target="_blank" rel="noopener"><strong>Pose ta question sur WhatsApp</strong><span>Programme, prix, inscription : écris-nous au +223 77 29 52 59.</span></a>
-    <a class="link-card" href="mailto:${EMAIL}"><strong>Écris-nous par e-mail</strong><span>${EMAIL}</span></a>
-    <a class="link-card" href="https://ia.mintaservices.com" target="_blank" rel="noopener" data-mande-ia=""><strong>Demande à Mande-IA</strong><span>L'assistant en ligne répond en bambara, en français et en anglais.</span></a>
+    <a class="link-card" href="${wa('Bonjour Minta Academy, j’ai une question sur vos formations.')}" target="_blank" rel="noopener"><strong>Posez votre question sur WhatsApp</strong><span>Programme, prix, inscription : écrivez-nous au +223 77 29 52 59.</span></a>
+    <a class="link-card" href="mailto:${EMAIL}"><strong>Écrivez-nous par e-mail</strong><span>${EMAIL}</span></a>
+    <a class="link-card" href="https://ia.mintaservices.com" target="_blank" rel="noopener" data-mande-ia=""><strong>Demandez à Mande-IA</strong><span>L'assistant en ligne répond en bambara, en français et en anglais.</span></a>
   </div>
 </section>`;
   return page({ title: 'Minta Academy : formation tech et informatique en présentiel', description: 'Formation tech payante en présentiel, 4 semaines le samedi et le dimanche : domaine, serveur, aaPanel, Node.js, GitHub, IA locale, Claude et MCP.', body, current: 'cours' });
@@ -244,7 +244,7 @@ const vHero = ({ sur, accroche, intro, actions, carte }) => `<section class="v-h
 </section>`;
 
 const faq = (liste) => `<section class="v-sec" aria-labelledby="faq-titre">
-  ${tete('Questions fréquentes', 'Tu te demandes peut-être…', '', 'faq-titre')}
+  ${tete('Questions fréquentes', 'Vous vous demandez peut-être…', '', 'faq-titre')}
   <div class="v-faq">${liste.map(([q, r]) => `<details><summary>${escape(q)}</summary><p>${escape(r)}</p></details>`).join('')}</div>
 </section>`;
 
@@ -255,16 +255,16 @@ const remplace = (texte, vals) => texte.replace(/\{(\w+)\}/g, (_, k) => vals[k] 
 const formulaire = ({ intro, champs }) => `<section class="inscription v-inscription" id="inscription" aria-labelledby="inscription-titre">
   <div>
     <p class="v-eyebrow">Pré-inscription</p>
-    <h2 id="inscription-titre">Réserve ta place</h2>
-    <p>Sans engagement. Le formulaire prépare un message WhatsApp : tu n'as plus qu'à l'envoyer.</p>
+    <h2 id="inscription-titre">Réservez votre place</h2>
+    <p>Sans engagement. Le formulaire prépare un message WhatsApp : vous n'avez plus qu'à l'envoyer.</p>
   </div>
   <form class="form" data-inscription="${WHATSAPP}"${intro ? ` data-intro="${escape(intro)}"` : ''}>
     <label>Nom et prénom<input name="nom" required autocomplete="name"></label>
     <label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+223 …"></label>
     ${champs}
-    <label>Ton quartier ou ta ville <small>(facultatif)</small><input name="quartier" autocomplete="address-level2"></label>
+    <label>Votre quartier ou votre ville <small>(facultatif)</small><input name="quartier" autocomplete="address-level2"></label>
     <button class="btn btn-gold" type="submit">Envoyer ma pré-inscription sur WhatsApp</button>
-    <p class="form-note">Rien n'est enregistré sur le site : tes informations partent seulement dans le message WhatsApp que tu envoies. Sans WhatsApp, écris à <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+    <p class="form-note">Rien n'est enregistré sur le site : vos informations partent seulement dans le message WhatsApp que vous envoyez. Sans WhatsApp, écris à <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
   </form>
 </section>`;
 
@@ -345,7 +345,7 @@ ${vHero({
 <div class="v-wrap">
 ${chiffres(T.chiffres)}
 <section class="v-sec" aria-labelledby="programme-titre">
-  ${tete('Le programme', '8 séances, du compte Gmail à ton projet final', 'Chaque élève reçoit un manuel avec une page par séance et les supports de cours.', 'programme-titre')}
+  ${tete('Le programme', '8 séances, du compte Gmail à votre projet final', 'Chaque élève reçoit un manuel avec une page par séance et les supports de cours.', 'programme-titre')}
   <ol class="v-grid v-grid-3 v-sessions">${T.seances.map(([t, d, tag], i) => `<li class="v-tile${tag === 'Nouveau' ? ' is-new' : ''}"><div class="v-tile-top"><span class="v-tile-n">${String(i + 1).padStart(2, '0')}</span><span class="v-tag">${escape(tag)}</span></div><h3>${escape(t)}</h3><p>${escape(d)}</p></li>`).join('')}</ol>
 </section>
 <section class="v-sec" aria-labelledby="calendrier-titre">
@@ -353,11 +353,11 @@ ${chiffres(T.chiffres)}
   <div class="v-cal">${semaines}</div>
 </section>
 <section class="v-band" aria-labelledby="acquis-titre">
-  <div><p class="v-eyebrow">À la fin</p><h2 id="acquis-titre">Tu repars avec des choses qui tournent vraiment.</h2><p>Pas seulement des notes : des comptes, des services et du code à ton nom.</p></div>
+  <div><p class="v-eyebrow">À la fin</p><h2 id="acquis-titre">Vous repartez avec des outils qui tournent vraiment.</h2><p>Pas seulement des notes : des comptes, des services et du code à votre nom.</p></div>
   <ul class="v-checks v-checks-2">${T.acquis.map(([t, d]) => `<li><b>${escape(t)}</b> ${escape(d)}</li>`).join('')}</ul>
 </section>
 <section class="v-sec" aria-labelledby="formules-titre">
-  ${tete('Les formules', 'Un prix clair, payé une fois', `Le domaine et le serveur ne sont pas compris : tu les crées et les paies toi-même, à ton nom, si tu le souhaites. <a href="${C.NAMECHEAP}" target="_blank" rel="sponsored noopener">Acheter ton domaine sur Namecheap</a> <small>(lien partenaire : Minta Academy peut recevoir une commission, sans frais pour toi)</small>.`, 'formules-titre')}
+  ${tete('Les formules', 'Un prix clair, payé une fois', `Le domaine et le serveur ne sont pas compris : vous les créez et les payez vous-même, à votre nom, si vous le souhaitez. <a href="${C.NAMECHEAP}" target="_blank" rel="sponsored noopener">Acheter votre domaine sur Namecheap</a> <small>(lien partenaire : Minta Academy peut recevoir une commission, sans frais pour vous)</small>.`, 'formules-titre')}
   <div class="v-grid v-grid-4 v-prices">${T.formules.map((f) => `<article class="v-price${f.vedette ? ' is-star' : ''}">${f.vedette ? '<span class="v-ribbon">Le plus choisi</span>' : ''}<h3>${escape(f.nom)}</h3><p class="v-amount"><strong>${escape(f.prix)}</strong> ${escape(f.unite)}</p><p class="v-price-detail">${escape(f.detail)}</p><ul>${f.points.map((p) => `<li>${escape(p)}</li>`).join('')}</ul></article>`).join('')}</div>
 </section>
 <section class="v-sec" aria-labelledby="etapes-titre">
@@ -368,9 +368,9 @@ ${faq(T.faq)}
 ${formulaire({
     champs: [
       select('formule', 'Formule', T.formules.map((f) => f.option), true),
-      select('dispo', 'Tes disponibilités', [`Promotion du ${PROMO.debut}, le week-end`, 'Une prochaine promotion, le week-end']),
-      select('pc', 'As-tu un ordinateur ?', ['Oui', 'Non']),
-      select('comptes', 'Ton domaine et ton serveur <small>(non compris dans le prix)</small>', ['Je les crée pendant la formation', 'Je note, je les crée plus tard', 'Je ne sais pas encore']),
+      select('dispo', 'Vos disponibilités', [`Promotion du ${PROMO.debut}, le week-end`, 'Une prochaine promotion, le week-end']),
+      select('pc', 'Avez-vous un ordinateur ?', ['Oui', 'Non']),
+      select('comptes', 'Votre domaine et votre serveur <small>(non compris dans le prix)</small>', ['Je les crée pendant la formation', 'Je note, je les crée plus tard', 'Je ne sais pas encore']),
     ].join('\n    '),
   })}
 </div>`;
