@@ -139,8 +139,8 @@ function home() {
   </div>
   <div class="ph-in">
     <p class="ph-pill"><span aria-hidden="true"></span>Prochaine promotion : ${PROMO.debut}</p>
-    <h1 id="hero-titre">Apprends la tech avec un formateur, <span class="ph-gold">en présentiel</span>.</h1>
-    <p class="ph-lead">Une formation tech payante, en salle avec le formateur, le samedi et le dimanche : du nom de domaine et du serveur jusqu'à l'intelligence artificielle sans internet, avec un petit groupe.</p>
+    <h1 id="hero-titre">Formation tech <span class="ph-gold">en présentiel</span>, 100 % pratique.</h1>
+    <p class="ph-lead">Une immersion pratique les samedis et dimanches pour acquérir les compétences clés du web et du cloud : gestion de domaines, administration de serveurs Linux via aaPanel et déploiement d'intelligence artificielle locale, au sein d'une promotion limitée à ${PROMO.places} places.</p>
     <div class="actions">
       <a class="btn btn-gold btn-shine" href="bamako.html#inscription">Réserver ma place</a>
       <a class="btn btn-glass" href="bamako.html">Voir le programme</a>
