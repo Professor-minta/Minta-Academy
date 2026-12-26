@@ -179,9 +179,13 @@ ${promoVideo()}
 <section class="ollama" aria-labelledby="ollama-titre">
   <div class="ollama-in ollama-duo">
     <div>
-    <h2 id="ollama-titre">Essayez Mande-IA v3 sur votre ordinateur</h2>
-    <p>Installez <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a>, puis tapez cette commande. Le modèle se télécharge une fois (environ 2 Go) et répond ensuite sans internet.</p>
+    <h2 id="ollama-titre">Essayez Mande-IA sur votre ordinateur</h2>
+    <p>Installez <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a>, puis tapez la commande qui convient à votre machine. Le modèle se télécharge une fois et répond ensuite sans internet.</p>
+    <p><strong>Mande-IA v3</strong>, la version légère : environ 2 Go à télécharger, pour les ordinateurs modestes.</p>
     <div class="code code-hero"><pre><code>ollama run professor-minta/mande-ia.v3</code></pre><button class="copy" type="button">Copier</button></div>
+    <p><strong>Mande-IA v4</strong>, la version plus forte : environ 5 Go à télécharger, 8 Go de mémoire au minimum, 16 Go conseillés.</p>
+    <div class="code code-hero"><pre><code>ollama run professor-minta/mande-ia.v4</code></pre><button class="copy" type="button">Copier</button></div>
+    <p class="small">Fiches des modèles sur Hugging Face : <a href="https://huggingface.co/Professorminta/mande-ia.v3" target="_blank" rel="noopener">Mande-IA v3</a> et <a href="https://huggingface.co/Professorminta/mande-ia.v4" target="_blank" rel="noopener">Mande-IA v4</a>.</p>
     <p class="small">L'IA locale, Ollama et l'interface dans le navigateur sont expliqués pas à pas à la séance 6 de la formation tech.</p>
     </div>
     <figure class="terminal" aria-label="Exemple : Mande-IA v3 qui répond sur un ordinateur, sans internet">
