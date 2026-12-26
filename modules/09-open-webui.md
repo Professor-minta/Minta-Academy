@@ -10,7 +10,7 @@ objectif: Donner à Mande-IA une interface de discussion moderne dans le navigat
 
 Le terminal, c'est pratique pour toi, pas pour une secrétaire ou un directeur. **Open WebUI** est une interface comme ChatGPT, qui tourne sur ta machine et utilise les modèles d'Ollama. Elle gère les comptes, l'historique des discussions et la lecture de documents.
 
-Avec Ollama, Mande-IA v3 et Open WebUI, une entreprise a son propre assistant IA, **chez elle, sans internet**.
+Avec Ollama, Mande-IA (v3 ou v4) et Open WebUI, une entreprise a son propre assistant IA, **chez elle, sans internet**.
 
 ## 1. Ce qu'il faut avant
 
@@ -19,6 +19,8 @@ Avec Ollama, Mande-IA v3 et Open WebUI, une entreprise a son propre assistant IA
 ```bash
 ollama pull professor-minta/mande-ia.v3
 ```
+
+  Sur une machine de 16 Go de mémoire, tu peux prendre la v4 : `ollama pull professor-minta/mande-ia.v4`.
 
 - **Python 3.11 ou 3.12** (pas 3.13). Sur Windows, installe-le depuis [python.org](https://www.python.org/downloads/) en cochant « Add python.exe to PATH ».
 
@@ -55,7 +57,7 @@ open-webui serve
 Ouvre **[http://localhost:8080](http://localhost:8080)** dans Chrome.
 
 1. Le **premier compte créé devient administrateur**. Il est enregistré sur ta machine, pas sur internet.
-2. En haut de l'écran, choisis le modèle **professor-minta/mande-ia.v3**.
+2. En haut de l'écran, choisis le modèle **professor-minta/mande-ia.v3** (ou **professor-minta/mande-ia.v4** si tu l'as téléchargé).
 3. Pose ta question : la réponse vient de ton ordinateur.
 
 Pour les prochaines fois : active l'environnement (`.venv\Scripts\Activate.ps1` ou `source .venv/bin/activate`), puis `open-webui serve`, et ouvre Chrome.
@@ -115,7 +117,7 @@ Remplace `une-cle-longue` par le résultat de `openssl rand -hex 32`. L'interfac
 
 ## Le pack Mande-IA pour les entreprises
 
-Minta Services installe tout cela dans les entreprises, écoles et administrations : Ollama, Mande-IA v3, Open WebUI, les comptes de l'équipe, les documents de la structure et une formation du personnel. Les données ne quittent jamais les locaux. Voir la page **Entreprises** du site de Minta Academy.
+Minta Services installe tout cela dans les entreprises, écoles et administrations : Ollama, Mande-IA v3 ou v4 selon la mémoire des machines, Open WebUI, les comptes de l'équipe, les documents de la structure et une formation du personnel. Les données ne quittent jamais les locaux. Voir la page **Entreprises** du site de Minta Academy.
 
 ## Exercice
 
