@@ -1,9 +1,36 @@
-# Minta Academy
+<div align="center">
 
-**Les supports de cours de la formation tech en direct de Minta Academy.**
-Par **Minta Services**, Missira, Ségou, Mali.
+<a href="https://mintaservices.com/academy/"><img src="assets/readme/banniere.svg" width="100%" alt="Minta Academy : formation tech en présentiel, 100 % pratique"></a>
 
-Ce dépôt contient les supports remis aux **élèves inscrits** à la formation tech de Minta Academy, une formation **payante**, en présentiel, avec un formateur. Il contient aussi le code du site mintaservices.com/academy (pages de la formation tech, de Practical English et de l'offre entreprises).
+### Minta Academy · par Minta Services
+
+*Formation tech en présentiel, 100 % pratique : de Git à ton propre serveur, jusqu'à l'IA locale.*
+
+<a href="https://mintaservices.com/academy/"><img src="https://img.shields.io/badge/S'inscrire-ffb700?style=for-the-badge&labelColor=07090f" alt="S'inscrire"></a>
+<a href="https://wa.me/22377295259"><img src="https://img.shields.io/badge/WhatsApp_+223_77_29_52_59-25D366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=07090f" alt="WhatsApp"></a>
+<a href="mailto:academy@mintaservices.com"><img src="https://img.shields.io/badge/academy@mintaservices.com-e8953a?style=for-the-badge&labelColor=07090f" alt="E-mail"></a>
+<a href="https://mintaservices.com"><img src="https://img.shields.io/badge/mintaservices.com-00e5ff?style=for-the-badge&labelColor=07090f" alt="mintaservices.com"></a>
+
+</div>
+
+## ✦ La formation en bref
+
+<table>
+<tr>
+<td width="50%"><img src="assets/readme/carte-dates.svg" width="100%" alt="Du 9 au 31 janvier 2027, samedi et dimanche de 18 h à 20 h"></td>
+<td width="50%"><img src="assets/readme/carte-prix.svg" width="100%" alt="75 000 FCFA, 50 000 FCFA pour les étudiants, 15 places"></td>
+</tr>
+<tr>
+<td><img src="assets/readme/carte-pratique.svg" width="100%" alt="Git, serveur, aaPanel, Node.js, Python, IA locale"></td>
+<td><img src="assets/readme/carte-projet.svg" width="100%" alt="Un projet à toi, en ligne et présenté"></td>
+</tr>
+</table>
+
+<a href="https://mintaservices.com/academy/"><img src="assets/readme/contact.svg" width="100%" alt="WhatsApp +223 77 29 52 59, academy@mintaservices.com, mintaservices.com/academy"></a>
+
+## ✦ Ce dépôt
+
+Ce dépôt contient les supports remis aux **élèves inscrits** à la formation tech de Minta Academy, une formation **payante** en présentiel. Il contient aussi le code du site mintaservices.com/academy (pages de la formation tech, de Practical English et de l'offre entreprises). Les images de cette page sont dans `assets/readme/` : pour changer une date ou un prix, modifie `outils/generer-readme.py`, puis lance `python3 outils/generer-readme.py`.
 
 Les supports de cours ne sont pas publics : ne les copie pas et ne les partage pas sans l'accord écrit de Minta Services.
 
