@@ -1,9 +1,9 @@
 ---
 numero: 8
-titre: IA locale avec Ollama et Mande-IA v3
+titre: IA locale avec Ollama et Mande-IA v3 et v4
 phase: Intelligence artificielle
 duree: 3 heures
-objectif: Faire tourner une intelligence artificielle sur ta propre machine, sans internet, avec le modèle Mande-IA v3.
+objectif: Faire tourner une intelligence artificielle sur ta propre machine, sans internet, avec le modèle Mande-IA v3 ou v4.
 ---
 
 ## Pourquoi une IA locale
@@ -14,7 +14,7 @@ Les IA en ligne demandent une connexion, coûtent cher en données et envoient t
 - tes données **restent chez toi** : idéal pour une école, un cabinet ou une entreprise ;
 - elle ne coûte **rien à l'usage**, une fois installée.
 
-**Ollama** est le logiciel qui télécharge et fait tourner ces modèles. **Mande-IA v3** est le modèle préparé par Minta Services pour le Mali.
+**Ollama** est le logiciel qui télécharge et fait tourner ces modèles. **Mande-IA** est le modèle préparé par Minta Services pour le Mali, en deux versions : **v3**, légère, et **v4**, plus forte.
 
 ## 1. Le matériel nécessaire
 
@@ -25,7 +25,12 @@ Les IA en ligne demandent une connexion, coûtent cher en données et envoient t
 | Système | Windows 10/11, macOS, Linux | |
 | Carte graphique | pas obligatoire | une carte NVIDIA accélère beaucoup |
 
-Le modèle Mande-IA v3 pèse environ **2 Go**. Sans carte graphique il fonctionne, simplement plus lentement.
+| Version | Base | Téléchargement | Mémoire (RAM) | Commande |
+|---|---|---|---|---|
+| **v3**, légère | Llama 3.2 3B | environ **2 Go** | 8 Go | `ollama run professor-minta/mande-ia.v3` |
+| **v4**, plus forte | Llama 3.1 8B | environ **5 Go** | 8 Go au minimum, 16 Go conseillés | `ollama run professor-minta/mande-ia.v4` |
+
+Choisis la v3 pour un ordinateur modeste, la v4 pour des réponses plus complètes. Sans carte graphique les deux fonctionnent, simplement plus lentement. Fiches : [v3](https://huggingface.co/Professorminta/mande-ia.v3) et [v4](https://huggingface.co/Professorminta/mande-ia.v4) sur Hugging Face.
 
 ## 2. Installer Ollama
 
@@ -48,7 +53,13 @@ ollama --version
 ollama run professor-minta/mande-ia.v3
 ```
 
-La première fois, Ollama télécharge le modèle (environ 2 Go, à faire avec une bonne connexion). Ensuite, il démarre en quelques secondes, **même sans internet**.
+Sur un ordinateur de 16 Go de mémoire, tu peux prendre la v4 :
+
+```bash
+ollama run professor-minta/mande-ia.v4
+```
+
+La première fois, Ollama télécharge le modèle (environ 2 Go pour la v3, 5 Go pour la v4, à faire avec une bonne connexion). Ensuite, il démarre en quelques secondes, **même sans internet**.
 
 Écris ta question et appuie sur Entrée :
 
@@ -126,7 +137,7 @@ ollama cp assistant-lycee tonnom/assistant-lycee
 ollama push tonnom/assistant-lycee
 ```
 
-C'est ainsi que `professor-minta/mande-ia.v3` a été publié.
+C'est ainsi que `professor-minta/mande-ia.v3` et `professor-minta/mande-ia.v4` ont été publiés.
 
 ## 7. Sécurité
 
@@ -136,7 +147,7 @@ C'est ainsi que `professor-minta/mande-ia.v3` a été publié.
 
 ## Exercice
 
-1. Installe Ollama et lance `professor-minta/mande-ia.v3`.
+1. Installe Ollama et lance `professor-minta/mande-ia.v3`, ou `professor-minta/mande-ia.v4` si ta machine a assez de mémoire.
 2. Coupe internet et vérifie que le modèle répond toujours.
 3. Appelle l'API avec curl ou PowerShell.
 4. Crée un assistant avec un Modelfile pour une structure que tu connais (école, boutique, association).

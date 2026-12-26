@@ -56,7 +56,7 @@ Pour découvrir Minta Services avant de s'inscrire : nos vidéos sur WhatsApp et
 | 5 | [aaPanel, sites web et HTTPS](modules/05-aapanel.md) | 3 h |
 | 6 | [Node.js, de ton ordinateur au serveur](modules/06-nodejs.md) | 4 h |
 | 7 | [Python et automatisation](modules/07-python-automatisation.md) | 3 h |
-| 8 | [IA locale avec Ollama et Mande-IA v3](modules/08-ollama-mande-ia.md) | 3 h |
+| 8 | [IA locale avec Ollama et Mande-IA v3 et v4](modules/08-ollama-mande-ia.md) | 3 h |
 | 9 | [Open WebUI, une IA hors ligne pour toute l'équipe](modules/09-open-webui.md) | 3 h |
 | 10 | [Construire et présenter ton projet](modules/10-projet-final.md) | 1 à 2 semaines |
 
@@ -74,7 +74,7 @@ Tout le texte des pages Formation tech, Practical English et Entreprises est dan
 
 ## Pour les entreprises
 
-Minta Services installe Mande-IA **dans les locaux** des entreprises, écoles et administrations : Ollama, le modèle Mande-IA v3, Open WebUI avec un compte par employé, vos documents et la formation de l'équipe. Tout fonctionne sans internet et les données ne quittent pas vos machines. Le prix est fixé sur devis. Voir [la page Entreprises](https://mintaservices.com/academy/entreprises.html) ou écrire sur [WhatsApp](https://wa.me/22377295259).
+Minta Services installe Mande-IA **dans les locaux** des entreprises, écoles et administrations : Ollama, le modèle Mande-IA v3 ou v4 selon la mémoire des machines, Open WebUI avec un compte par employé, vos documents et la formation de l'équipe. Tout fonctionne sans internet et les données ne quittent pas vos machines. Le prix est fixé sur devis. Voir [la page Entreprises](https://mintaservices.com/academy/entreprises.html) ou écrire sur [WhatsApp](https://wa.me/22377295259).
 
 ## Contact
 
