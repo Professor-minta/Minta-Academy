@@ -8,7 +8,7 @@ const OUT = path.join(ROOT, 'site');
 const SITE_URL = 'https://mintaservices.com/academy/';
 const WHATSAPP = '22377295259';
 const EMAIL = 'contact@mintaservices.com';
-const VERSION = '17';
+const VERSION = '18';
 const C = require('./contenu');
 
 const jour = (iso, opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('fr-FR', { ...opts, timeZone: 'UTC' });
@@ -277,7 +277,7 @@ const formulaire = ({ intro, champs }) => `<section class="inscription v-inscrip
     ${champs}
     <label>Votre quartier ou votre ville <small>(facultatif)</small><input name="quartier" autocomplete="address-level2"></label>
     <button class="btn btn-gold" type="submit">Envoyer ma pré-inscription sur WhatsApp</button>
-    <p class="form-note">Rien n'est enregistré sur le site : vos informations partent seulement dans le message WhatsApp que vous envoyez. Sans WhatsApp, écris à <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+    <p class="form-note">Minta Services reçoit votre pré-inscription pour vous recontacter, puis WhatsApp s'ouvre avec votre message. Vos informations ne sont visibles de personne d'autre. Sans WhatsApp, écrivez à <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
   </form>
 </section>`;
 

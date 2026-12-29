@@ -68,10 +68,17 @@
     }
     if (value('quartier')) lines.push(`Quartier ou ville : ${value('quartier')}`);
     const cible = `https://wa.me/${inscription.dataset.inscription}?text=${encodeURIComponent(lines.join('\n'))}`;
-    if (typeof window.mintaPixel === 'function') {
-      window.mintaPixel('Lead', { content_name: value('formule') || 'formation-tech', currency: 'XOF' });
-      setTimeout(() => { window.location.href = cible; }, 350);
-    } else window.location.href = cible;
+    const formule = value('formule');
+    const offre = value('niveau') ? 'practical-english' : /étudiant/i.test(formule) ? 'formation-etudiant' : /atelier/i.test(formule) ? 'formation-atelier' : /entreprise/i.test(formule) ? 'formation-entreprise' : 'formation-tech';
+    const attente = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
+    const envoi = fetch('https://ia.mintaservices.com/api/demandes', {
+      method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ offre, nom: value('nom'), whatsapp: value('tel'), ville: value('quartier'), note: lines.slice(4).join('\n'), source: 'Minta Academy' })
+    }).catch(() => {});
+    if (typeof window.mintaPixel === 'function') window.mintaPixel('Lead', { content_name: formule || 'formation-tech', currency: 'XOF' });
+    const bouton = inscription.querySelector('button[type="submit"]');
+    bouton.disabled = true;
+    Promise.all([attente(350), Promise.race([envoi, attente(2500)])]).then(() => { bouton.disabled = false; window.location.href = cible; });
   });
 
   const theme = document.querySelector('.theme');
