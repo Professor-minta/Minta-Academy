@@ -8,7 +8,7 @@ const OUT = path.join(ROOT, 'site');
 const SITE_URL = 'https://mintaservices.com/academy/';
 const WHATSAPP = '22377295259';
 const EMAIL = 'contact@mintaservices.com';
-const VERSION = '16';
+const VERSION = '17';
 const C = require('./contenu');
 
 const jour = (iso, opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('fr-FR', { ...opts, timeZone: 'UTC' });
@@ -153,7 +153,7 @@ function home() {
         <li><b>Administration &amp; Web</b>Configuration complète avec aaPanel, mise en ligne de site web (HTTPS/SSL) et e-mails professionnels.</li>
         <li><b>Développement &amp; IA Moderne</b>Gestion de code sur GitHub, déploiement d’applications Node.js, automatisation WhatsApp Business et intégration d’intelligence artificielle (Claude, MCP, Claude Code &amp; Mande-IA en local).</li>
       </ul>
-      <p class="pf-lieu">En présentiel (Ségou / Bamako) ou en ligne • Places limitées par promotion.</p>
+      <p class="pf-lieu">En présentiel (Ségou / Bamako) • Places limitées par promotion.</p>
     </div>
   </div>
 </section>
