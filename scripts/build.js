@@ -8,7 +8,7 @@ const OUT = path.join(ROOT, 'site');
 const SITE_URL = 'https://mintaservices.com/academy/';
 const WHATSAPP = '22377295259';
 const EMAIL = 'contact@mintaservices.com';
-const VERSION = '17';
+const VERSION = '18';
 const C = require('./contenu');
 
 const jour = (iso, opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('fr-FR', { ...opts, timeZone: 'UTC' });
@@ -73,7 +73,7 @@ const logo = (prefix = '') => `<img class="logo-mark" src="${prefix}assets/minta
 
 function page({ title, description, body, current, prefix = '' }) {
   const nav = [['index.html', 'Accueil', 'cours'], ['bamako.html', 'Formation tech', 'bamako'], ['entreprises.html', 'Entreprises', 'entreprises']]
-    .map(([href, label, key]) => `<a href="${prefix}${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+    .map(([href, label, key]) => `<a href="${prefix}${href}"${current === key ? ' aria-current="page"' : ''}>${label.replace(' tech', '<span class="nav-long"> tech</span>')}</a>`).join('') + '<a href="/developers/dashboard/">Développeurs</a>';
   return `<!doctype html>
 <html lang="fr">
 <head>
@@ -99,6 +99,7 @@ function page({ title, description, body, current, prefix = '' }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="${prefix}assets/style.css?v=${VERSION}">
+<link rel="stylesheet" href="/assets/css/acces-developpeur.css?v=1">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ma-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -117,11 +118,12 @@ ${body}
     <p class="foot-brand">${logo(prefix)}<span>Minta Academy, par Minta Services, Mali.</span></p>
     <a class="foot-minta" href="https://mintaservices.com"><span>Une initiative de</span><img src="/assets/images/logo-minta-horizontal.webp" alt="Minta Services, African Technology Solution" width="722" height="120" loading="lazy"></a>
     <p>Les supports de cours sont réservés aux élèves inscrits. © 2026 Minta Services.</p>
-    <p><a href="${wa('Bonjour, j’ai une question sur Minta Academy.')}" target="_blank" rel="noopener">WhatsApp +223 77 29 52 59</a> <a href="mailto:${EMAIL}">${EMAIL}</a> <a href="https://ia.mintaservices.com" target="_blank" rel="noopener">Mande-IA</a> <a href="https://mintaservices.com" target="_blank" rel="noopener">mintaservices.com</a> <a href="${prefix}conditions.html">Conditions d’utilisation</a> <a href="${prefix}remboursement.html">Politique de remboursement</a></p>
+    <p><a href="${wa('Bonjour, j’ai une question sur Minta Academy.')}" target="_blank" rel="noopener">WhatsApp +223 77 29 52 59</a> <a href="mailto:${EMAIL}">${EMAIL}</a> <a href="https://ia.mintaservices.com" target="_blank" rel="noopener">Mande-IA</a> <a href="/developers/dashboard/">Developer Dashboard</a> <a href="https://mintaservices.com" target="_blank" rel="noopener">mintaservices.com</a> <a href="${prefix}conditions.html">Conditions d’utilisation</a> <a href="${prefix}remboursement.html">Politique de remboursement</a></p>
   </div>
 </footer>
 <script src="${prefix}assets/app.js?v=${VERSION}" defer></script>
 <script src="/assets/js/mande-ia-bulle.js?v=4" defer></script>
+<script src="/assets/js/acces-developpeur.js?v=1" defer></script>
 <script src="/assets/js/pixel.js?v=1" defer></script>
 </body>
 </html>
@@ -221,6 +223,26 @@ ${promoVideo()}
     <p>Nous installons Mande-IA dans vos locaux, avec une interface pour toute l'équipe et vos propres documents. Il fonctionne sans internet et vos données ne sortent pas de chez vous.</p>
   </div>
   <a class="btn btn-gold" href="entreprises.html">Découvrir le pack entreprise</a>
+</section>
+
+<section class="da" id="developer-dashboard" aria-labelledby="da-titre">
+  <div class="da-in">
+    <div class="da-texte">
+      <h2 id="da-titre">Developer Dashboard&nbsp;: construisez nos outils avec nous.</h2>
+      <p>Vous créez déjà des sites web, ou vous avez commencé à apprendre ? Entrez dans l'équipe : de vrais projets, des tâches à prendre, vos idées, nos réunions et votre carte de membre avec QR code.</p>
+      <form class="da-forme" action="/developers/dashboard/#inscription" data-acces-developpeur>
+        <label for="da-email">Votre e-mail</label>
+        <div class="da-ligne"><input id="da-email" type="email" autocomplete="email" placeholder="nom@gmail.com"><button type="submit">Créer mon compte</button></div>
+        <p class="da-erreur" role="alert"></p>
+        <p class="da-regle">Pour entrer, créez votre compte, remplissez votre profil, puis réglez le droit d'entrée. L'espace s'ouvre quand le paiement est confirmé. Déjà membre ? <a href="/developers/dashboard/#connexion">Me connecter</a></p>
+        <p class="da-prix"><strong>4 500 FCFA</strong> par personne, une seule fois</p>
+      </form>
+    </div>
+    <figure class="da-carte">
+      <img src="/assets/images/photos/carte-developpeur-exemple.webp" alt="Carte développeur Minta Services avec le nom, le numéro de membre et le QR code" width="700" height="1114" loading="lazy">
+      <figcaption>Exemple de carte de membre</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section class="ensemble" aria-labelledby="ensemble-titre">

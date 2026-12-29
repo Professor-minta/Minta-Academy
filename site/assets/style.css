@@ -475,3 +475,4 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.1; letter-spacing: -0.0
 .v-promo { margin-top: 28px; }
 .v-promo .v-card-info { background: linear-gradient(160deg, #061238, #0a1d55); }
 @media (min-width: 900px) { .v-promo dl { grid-template-columns: repeat(5, 1fr); gap: 18px; } .v-promo dl > div { grid-template-columns: 1fr; gap: 4px; align-content: start; } }
+@media (max-width: 480px) { .nav { gap: 0; } .nav a { padding: 8px 4px; font-size: 12.8px; } .nav-long { display: none; } }
