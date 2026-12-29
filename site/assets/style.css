@@ -450,3 +450,28 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.1; letter-spacing: -0.0
 @media (prefers-reduced-motion: reduce) {
   .ph-slides img, .ticker div, .ph-hero h1, .ph-lead, .ph-hero .actions, .ph-pill span { animation: none; transition: none; }
 }
+
+/* Accueil : photo du fondateur et texte de la formation */
+.pf-hero { color: #fff; background: radial-gradient(900px 520px at 88% 0%, rgba(29, 79, 216, .45), transparent 65%), linear-gradient(160deg, #061238, #0a1d55); }
+.pf-in { display: grid; gap: clamp(26px, 4vw, 52px); align-items: center; max-width: 1240px; margin: 0 auto; padding: clamp(24px, 4.5vw, 60px) var(--gutter) clamp(92px, 9vw, 116px); }
+.pf-kick { margin: 0 0 14px; color: var(--gold); font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+.pf-hero h1 { font-size: clamp(2.2rem, 4.7vw, 3.7rem); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+.pf-hero .ph-gold { white-space: nowrap; }
+.pf-lead { margin: 18px 0 26px; color: #d7deee; font-size: clamp(1.05rem, 1.5vw, 1.15rem); }
+.pf-photo { position: relative; margin: 0; }
+.pf-photo img { width: 100%; height: auto; border-radius: 22px; box-shadow: 0 30px 60px rgba(0, 0, 0, .45); }
+.pf-photo .ph-pill { position: absolute; left: 14px; bottom: 14px; margin: 0; background: rgba(6, 18, 56, .82); }
+.pf-etapes h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); }
+.pf-etapes ul { list-style: none; display: grid; gap: 14px; margin: 20px 0 0; padding: 0; }
+.pf-etapes li { padding: 18px 20px; border-radius: 16px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .15); color: #d7deee; font-size: 16.5px; line-height: 1.5; }
+.pf-etapes b { display: block; margin-bottom: 6px; color: #fff; font: 700 1.1rem/1.25 var(--display); }
+.pf-lieu { margin: 22px 0 0; font-weight: 700; color: #fff; }
+@media (min-width: 640px) { .pf-etapes ul { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 980px) { .pf-in { grid-template-columns: 1fr 1.12fr; } .pf-etapes { grid-column: 1 / -1; } }
+@media (min-width: 1120px) { .pf-etapes ul { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 979px) { .pf-photo { order: -1; } }
+@media (max-width: 560px) { .pf-photo .ph-pill { left: 8px; bottom: 8px; font-size: 13.5px; padding: 5px 11px; } .pf-kick { font-size: 13.5px; } }
+
+.v-promo { margin-top: 28px; }
+.v-promo .v-card-info { background: linear-gradient(160deg, #061238, #0a1d55); }
+@media (min-width: 900px) { .v-promo dl { grid-template-columns: repeat(5, 1fr); gap: 18px; } .v-promo dl > div { grid-template-columns: 1fr; gap: 4px; align-content: start; } }

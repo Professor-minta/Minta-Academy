@@ -8,7 +8,7 @@ const OUT = path.join(ROOT, 'site');
 const SITE_URL = 'https://mintaservices.com/academy/';
 const WHATSAPP = '22377295259';
 const EMAIL = 'contact@mintaservices.com';
-const VERSION = '15';
+const VERSION = '16';
 const C = require('./contenu');
 
 const jour = (iso, opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('fr-FR', { ...opts, timeZone: 'UTC' });
@@ -130,22 +130,31 @@ ${body}
 
 function home() {
   const body = `
-<section class="ph-hero" aria-labelledby="hero-titre">
-  <div class="ph-slides" aria-hidden="true">
-    <img class="on" src="/assets/images/photos/formation.webp" alt="" width="1200" height="675" fetchpriority="high">
-    <img data-src="/assets/images/photos/solutions-informatiques.webp" alt="" width="1200" height="675">
-    <img data-src="/assets/images/photos/intelligence-artificielle.webp" alt="" width="1200" height="675">
-    <img data-src="/assets/images/photos/sites-web.webp" alt="" width="1200" height="675">
-  </div>
-  <div class="ph-in">
-    <p class="ph-pill"><span aria-hidden="true"></span>Prochaine promotion : ${PROMO.debut}</p>
-    <h1 id="hero-titre">Formation tech <span class="ph-gold">en présentiel</span>, 100 % pratique.</h1>
-    <p class="ph-lead">Une immersion pratique les samedis et dimanches pour acquérir les compétences clés du web et du cloud : gestion de domaines, administration de serveurs Linux via aaPanel et déploiement d'intelligence artificielle locale, au sein d'une promotion limitée à ${PROMO.places} places.</p>
-    <div class="actions">
-      <a class="btn btn-gold btn-shine" href="bamako.html#inscription">Réserver ma place</a>
-      <a class="btn btn-glass" href="bamako.html">Voir le programme</a>
+<section class="pf-hero" aria-labelledby="hero-titre">
+  <div class="pf-in">
+    <div class="pf-text">
+      <p class="pf-kick">Formation tech, cloud &amp; IA • 100 % pratique</p>
+      <h1 id="hero-titre">Votre site, votre serveur et <span class="ph-gold">votre IA</span>, de A à Z.</h1>
+      <p class="pf-lead">Un parcours immersif et pratique en petit groupe pour maîtriser l’ensemble de la chaîne numérique moderne : de la sécurité de vos accès (Gmail, double authentification et paiements en ligne) jusqu'à la mise en production complète de vos projets.</p>
+      <div class="actions">
+        <a class="btn btn-gold btn-shine" href="bamako.html#inscription">Réserver ma place</a>
+        <a class="btn btn-glass" href="bamako.html">Voir le programme</a>
+      </div>
     </div>
-    <div class="ph-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <figure class="pf-photo">
+      <img src="assets/photos/issa-minta-formation.webp" srcset="assets/photos/issa-minta-formation-720.webp 720w, assets/photos/issa-minta-formation.webp 1080w" sizes="(min-width: 980px) 640px, 100vw" alt="Issa Minta debout devant l'écran Minta Academy, dans la salle de formation" width="1080" height="607" fetchpriority="high">
+      <figcaption class="ph-pill"><span aria-hidden="true"></span>Prochaine promotion : ${PROMO.debut}</figcaption>
+    </figure>
+    <div class="pf-etapes">
+      <h2>Ce que vous construisez étape par étape :</h2>
+      <ul>
+        <li><b>Sécurité &amp; Identité numérique</b>Verrouillage avancé Gmail, gestion des accès et bonnes pratiques.</li>
+        <li><b>Domaine &amp; Serveur Cloud</b>Réservation sur Namecheap, déploiement de serveur Linux VPS sur DigitalOcean et tunnels sécurisés (3X-UI / VLESS).</li>
+        <li><b>Administration &amp; Web</b>Configuration complète avec aaPanel, mise en ligne de site web (HTTPS/SSL) et e-mails professionnels.</li>
+        <li><b>Développement &amp; IA Moderne</b>Gestion de code sur GitHub, déploiement d’applications Node.js, automatisation WhatsApp Business et intégration d’intelligence artificielle (Claude, MCP, Claude Code &amp; Mande-IA en local).</li>
+      </ul>
+      <p class="pf-lieu">En présentiel (Ségou / Bamako) ou en ligne • Places limitées par promotion.</p>
+    </div>
   </div>
 </section>
 
@@ -161,12 +170,12 @@ function home() {
 <section class="sign" aria-labelledby="bamako-titre">
   <div class="sign-in">
     <figure class="sign-img">
-      <img src="/assets/images/photos/formation.webp" alt="Séance pratique de formation tech Minta Academy" width="1200" height="675" loading="lazy">
+      <img src="/assets/images/photos/solutions-informatiques.webp" alt="Une technicienne avec un ordinateur portable devant des serveurs" width="1200" height="675" loading="lazy">
       <figcaption class="sign-badge">Début le ${sansJour(PROMO.debut)}<small>${PROMO.places} places seulement</small></figcaption>
     </figure>
     <div>
       <p class="sign-kick">Formation tech et informatique</p>
-      <h2 id="bamako-titre">Votre site, votre serveur et votre IA, <em>en 4 semaines</em>.</h2>
+      <h2 id="bamako-titre">8 séances pratiques, <em>en 4 semaines</em>.</h2>
       <p>8 séances pratiques de 2 heures en présentiel, en petit groupe : Gmail, sécurité et paiement en ligne, votre domaine, votre serveur et votre VPN, aaPanel et Node.js, GitHub, l'IA locale avec <strong>Claude, MCP et Claude Code</strong>, WhatsApp Business, l'OSINT éthique et votre projet final.</p>
       <ul class="sign-list"><li>Du ${PROMO.debut} au ${PROMO.fin}</li><li>${PROMO.horaire}</li><li>${PROMO.prix}, ${PROMO.prixEtudiant} pour les étudiants</li></ul>
       <div class="actions"><a class="btn btn-gold" href="bamako.html">Voir le programme et se pré-inscrire</a></div>
@@ -222,7 +231,7 @@ ${promoVideo()}
     <a class="link-card" href="https://ia.mintaservices.com" target="_blank" rel="noopener" data-mande-ia=""><strong>Demandez à Mande-IA</strong><span>L'assistant en ligne répond en bambara, en français et en anglais.</span></a>
   </div>
 </section>`;
-  return page({ title: 'Minta Academy : formation tech et informatique en présentiel', description: 'Formation tech payante en présentiel, 4 semaines le samedi et le dimanche : domaine, serveur, aaPanel, Node.js, GitHub, IA locale, Claude et MCP.', body, current: 'cours' });
+  return page({ title: 'Minta Academy : formation tech, cloud et IA, 100 % pratique', description: 'Votre site, votre serveur et votre IA, de A à Z : sécurité Gmail, domaine, serveur VPS, aaPanel, GitHub, Node.js, WhatsApp Business, Claude et Mande-IA en local.', body, current: 'cours' });
 }
 
 const tete = (sur, titre, texte = '', id = '') => `<div class="v-head">${sur ? `<p class="v-eyebrow">${sur}</p>` : ''}<h2${id ? ` id="${id}"` : ''}>${titre}</h2>${texte ? `<p>${texte}</p>` : ''}</div>`;
@@ -333,21 +342,33 @@ function bamako() {
     return `<li${n === DERNIERE ? ' class="is-final"' : ''}><time datetime="${iso}"><span>${escape(jour(iso, { weekday: 'short' }))}</span><strong>${escape(jour(iso, { day: 'numeric' }))}</strong><span>${escape(jour(iso, { month: 'short' }))}</span></time><p><b>Séance ${n + 1}</b>${escape(T.seances[n][0])}</p></li>`;
   }).join('')}</ol></div>`).join('');
   const body = `
-${vHero({
-    sur: `Prochaine promotion : ${PROMO.debut}`,
-    accroche: T.accroche,
-    intro: escape(T.intro),
-    actions: `<a class="btn btn-gold btn-shine" href="#inscription">Me pré-inscrire</a><a class="btn btn-ghost" href="${wa(question)}" target="_blank" rel="noopener">Poser une question sur WhatsApp</a>`,
-    carte: carteInfos('Promotion de janvier', [
-      ['Début', escape(PROMO.debut)],
-      ['Fin', `${escape(PROMO.fin)}, avec les projets`],
-      ['Horaire', escape(PROMO.horaire)],
-      ['Lieu', 'En présentiel, adresse envoyée sur WhatsApp'],
-      ['Prix', `<b>${PROMO.prix}</b> · étudiants ${PROMO.prixEtudiant}`],
-    ], `<p class="v-countdown" data-deadline="${PROMO.finInscriptionsISO}">Inscriptions jusqu'au ${escape(PROMO.finInscriptions)}, ou dès que les ${PROMO.places} places sont prises.</p>`),
-  })}
+<section class="ph-hero" aria-labelledby="hero-titre">
+  <div class="ph-slides" aria-hidden="true">
+    <img class="on" src="/assets/images/photos/formation.webp" alt="" width="1200" height="675" fetchpriority="high">
+    <img data-src="/assets/images/photos/solutions-informatiques.webp" alt="" width="1200" height="675">
+    <img data-src="/assets/images/photos/intelligence-artificielle.webp" alt="" width="1200" height="675">
+    <img data-src="/assets/images/photos/sites-web.webp" alt="" width="1200" height="675">
+  </div>
+  <div class="ph-in">
+    <p class="ph-pill"><span aria-hidden="true"></span>Prochaine promotion : ${PROMO.debut}</p>
+    <h1 id="hero-titre">${T.accroche}</h1>
+    <p class="ph-lead">${escape(remplace(T.intro, { places: PROMO.places }))}</p>
+    <div class="actions">
+      <a class="btn btn-gold btn-shine" href="#inscription">Me pré-inscrire</a>
+      <a class="btn btn-glass" href="${wa(question)}" target="_blank" rel="noopener">Poser une question sur WhatsApp</a>
+    </div>
+    <div class="ph-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</section>
 <div class="v-wrap">
 ${chiffres(T.chiffres)}
+<div class="v-promo">${carteInfos('Promotion de janvier', [
+    ['Début', escape(PROMO.debut)],
+    ['Fin', `${escape(PROMO.fin)}, avec les projets`],
+    ['Horaire', escape(PROMO.horaire)],
+    ['Lieu', 'En présentiel, adresse envoyée sur WhatsApp'],
+    ['Prix', `<b>${PROMO.prix}</b> · étudiants ${PROMO.prixEtudiant}`],
+  ], `<p class="v-countdown" data-deadline="${PROMO.finInscriptionsISO}">Inscriptions jusqu'au ${escape(PROMO.finInscriptions)}, ou dès que les ${PROMO.places} places sont prises.</p>`)}</div>
 <section class="v-sec" aria-labelledby="programme-titre">
   ${tete('Le programme', '8 séances, du compte Gmail à votre projet final', 'Chaque élève reçoit un manuel avec une page par séance et les supports de cours.', 'programme-titre')}
   <ol class="v-grid v-grid-3 v-sessions">${T.seances.map(([t, d, tag], i) => `<li class="v-tile${tag === 'Nouveau' ? ' is-new' : ''}"><div class="v-tile-top"><span class="v-tile-n">${String(i + 1).padStart(2, '0')}</span><span class="v-tag">${escape(tag)}</span></div><h3>${escape(t)}</h3><p>${escape(d)}</p></li>`).join('')}</ol>
