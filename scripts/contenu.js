@@ -22,8 +22,8 @@ const ANGLAIS = {
 const TECH = {
   titre: 'La formation tech Minta Academy en présentiel',
   description: '8 séances de 2 heures en présentiel, le samedi et le dimanche, du {debutCourt} au {finCourt}, pour mettre en ligne votre site, votre serveur et votre IA locale, et faire travailler Claude sur votre machine. 75 000 FCFA, 15 places.',
-  accroche: 'Mettez en ligne votre site, votre serveur et <span class="grad">votre IA</span>, en 4 semaines.',
-  intro: 'Passez de zéro à une infrastructure complète opérationnelle le temps de quatre week-ends en présentiel. Configurez votre propre serveur Linux, publiez votre site et déployez votre assistant IA lors d\'ateliers pratiques en petit comité.',
+  accroche: 'Formation tech <span class="ph-gold">en présentiel</span>, 100 % pratique.',
+  intro: 'Une immersion pratique les samedis et dimanches pour acquérir les compétences clés du web et du cloud : gestion de domaines, administration de serveurs Linux via aaPanel et déploiement d\'intelligence artificielle locale, au sein d\'une promotion limitée à {places} places.',
   chiffres: [['8', 'séances en présentiel'], ['16 h', 'de pratique guidée'], ['15', 'places seulement'], ['1 mois', 'de suivi WhatsApp']],
   seances: [
     ['Gmail, sécurité et paiement en ligne', 'Un compte professionnel bien protégé, et la carte qu\'acceptent les services en ligne, utilisée sans risque.', 'Base'],
